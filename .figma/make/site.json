@@ -1,0 +1,10 @@
+{
+  "description": "Create and implement custom websites based on user-designed layouts, ensuring consistent fonts and justified text for a professional appearance.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
