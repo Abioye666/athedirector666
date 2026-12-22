@@ -55,7 +55,13 @@ const securityHeaders = {
 export default defineConfig({
   site: 'https://athedirector.vercel.app',
   output: 'static',
+  build: {
+    inlineStylesheets: 'never',
+  },
   vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
     server: {
       headers: securityHeaders,
     },
