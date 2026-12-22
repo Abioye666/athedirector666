@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialProjectGallery from '../components/EditorialProjectGallery.astro';
+import { getSlideSrcSet, PRATA_SLIDES, SITE_TRANSLATIONS } from '../data/siteContent';
+
+const ptPrata = SITE_TRANSLATIONS.pt.prata;
+const enPrata = SITE_TRANSLATIONS.en.prata;
+const firstSlide = PRATA_SLIDES[0];
+---
+
+<BaseLayout
+  title="CAP. 01 · PRÉ PRODUÇÃO · B&W STUDY — Sorrisos de Prata — Abioyê, the director"
+  description='Sorrisos de Prata — CAP. 01 · PRÉ PRODUÇÃO · B&W STUDY. Inspirado na tensão de "Jóias do Bairro" (Leall ft. Borges), por Abioyê, the director.'
+  preloadImage={firstSlide.src}
+  preloadImageSrcSet={getSlideSrcSet(firstSlide.src)}
+  preloadImageSizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(76vw, 1090px)"
+  preloadDisplayFont={true}
+  themeColor="#ffffff"
+>
+  <EditorialProjectGallery
+    slides={PRATA_SLIDES}
+    headlineAriaPt="CAP. 01 · PRÉ PRODUÇÃO · B&W STUDY"
+    headlineAriaEn="CH. 01 · PRE PRODUCTION · B&W STUDY"
+    line1Pt={ptPrata.line1}
+    line1En={enPrata.line1}
+    line2Pt={ptPrata.line2}
+    line2En={enPrata.line2}
+    line3Pt={ptPrata.line3}
+    line3En={enPrata.line3}
+    compactHeadline={true}
+    col1ParagraphsPt={ptPrata.paragraphs}
+    col1ParagraphsEn={enPrata.paragraphs}
+    galleryLabelPt="Galeria Sorrisos de Prata (7 imagens)"
+    galleryLabelEn="Silver Smiles gallery (7 images)"
+    artworkLabelPt="Obra visual: Sorrisos de Prata. Clique para ampliar em tela cheia ou arraste para o lado para ver as 7 imagens."
+    artworkLabelEn="Visual artwork: Silver Smiles. Click to enlarge in full scale or swipe sideways to browse all 7 images."
+  />
+</BaseLayout>

@@ -1,0 +1,168 @@
+---
+import '../styles/global.css';
+import { SITE_TRANSLATIONS } from '../data/siteContent';
+
+interface Props {
+  title?: string;
+  description?: string;
+  preloadImage?: string;
+  preloadImageSrcSet?: string;
+  preloadImageSizes?: string;
+  preloadDisplayFont?: boolean;
+  themeColor?: string;
+  variant?: 'dark' | 'light';
+  showTopBioLink?: boolean;
+}
+
+const {
+  title = 'Abioyê, the director — Creative Director & Brand Strategist',
+  description = SITE_TRANSLATIONS.en.topBio.full,
+  preloadImage,
+  preloadImageSrcSet,
+  preloadImageSizes,
+  preloadDisplayFont = false,
+  themeColor = '#ffffff',
+  variant = 'light',
+  showTopBioLink = true,
+} = Astro.props;
+
+const CANONICAL_ALIASES: Record<string, string> = {
+  '/prata': '/sorrisos-de-prata',
+  '/work': '/creative-direction',
+};
+
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const canonicalPath = CANONICAL_ALIASES[normalizedPath] ?? normalizedPath;
+const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      name="format-detection"
+      content="telephone=no, date=no, email=no, address=no"
+    />
+    <meta
+      name="robots"
+      content="index, follow, noarchive, noimageindex, noimageai, noml, nosnippet"
+    />
+    <meta name="copyright" content="© Abioyê, the director — All rights reserved." />
+    <meta name="theme-color" content={themeColor} />
+    <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Preload self-hosted critical fonts (Zero external network requests) -->
+    <link
+      rel="preload"
+      href="/fonts/GT-Walsheim-Regular.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/GT-Walsheim-Bold.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
+    {
+      preloadDisplayFont && (
+        <link
+          rel="preload"
+          href="/fonts/Archivo-Black-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      )
+    }
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          href={preloadImage}
+          imagesrcset={preloadImageSrcSet}
+          imagesizes={preloadImageSizes}
+          as="image"
+          type="image/webp"
+          fetchpriority="high"
+        />
+      )
+    }
+
+    <title>{title}</title>
+
+    <!-- Instant Language Initialization Before First Paint -->
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add('has-js');
+        try {
+          const saved = localStorage.getItem('site-lang');
+          const lang = saved === 'en' ? 'en' : 'pt';
+          document.documentElement.dataset.lang = lang;
+          document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+        } catch {
+          document.documentElement.dataset.lang = 'pt';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    {
+      showTopBioLink && (
+        <a
+          href="/"
+          class="about-minimal__top-link"
+          data-i18n-pt={SITE_TRANSLATIONS.pt.topBio.full}
+          data-i18n-en={SITE_TRANSLATIONS.en.topBio.full}
+          data-i18n-aria-pt={`Voltar para a página inicial — ${SITE_TRANSLATIONS.pt.topBio.full}`}
+          data-i18n-aria-en={`Back to home page — ${SITE_TRANSLATIONS.en.topBio.full}`}
+          aria-label={`Voltar para a página inicial — ${SITE_TRANSLATIONS.pt.topBio.full}`}
+        >
+          {SITE_TRANSLATIONS.pt.topBio.full}
+        </a>
+      )
+    }
+
+    <!-- Top-Right Bilingual Switcher (PT / EN) -->
+    <div
+      class={`lang-switch lang-switch--${variant}`}
+      role="group"
+      aria-label="Language selector / Seletor de idioma"
+    >
+      <button
+        type="button"
+        class="lang-switch__btn"
+        data-lang-btn="pt"
+        aria-label="Português"
+      >
+        PT
+      </button>
+      <span class="lang-switch__sep" aria-hidden="true">/</span>
+      <button
+        type="button"
+        class="lang-switch__btn"
+        data-lang-btn="en"
+        aria-label="English"
+      >
+        EN
+      </button>
+    </div>
+
+    <slot />
+
+    <script>
+      import '../scripts/baseLayout';
+    </script>
+  </body>
+</html>

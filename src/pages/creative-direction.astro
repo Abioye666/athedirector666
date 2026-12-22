@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TRANSLATIONS } from '../data/siteContent';
+
+const ptCD = SITE_TRANSLATIONS.pt.creativeDirection;
+const enCD = SITE_TRANSLATIONS.en.creativeDirection;
+---
+
+<BaseLayout
+  title="Creative Direction — Abioyê, the director"
+  description="Direção criativa e projetos autorais por Abioyê, the director — Mina, de Costas Marcadas pelo Ouro (2026) e Sorrisos de Prata (2026)."
+  themeColor="#ffffff"
+>
+  <main class="about-minimal">
+    <!-- Nodes #531:12 & #563:27: Centered Project Links -> Navigates to /mina and /sorrisos-de-prata -->
+    <section
+      class="about-minimal__center-wrap"
+      data-i18n-aria-pt="Projetos de Direção Criativa"
+      data-i18n-aria-en="Creative Direction Projects"
+      aria-label="Projetos de Direção Criativa"
+    >
+      <nav class="cd-project-list" aria-label="Lista de Projetos">
+        <a
+          href="/mina"
+          class="cd-project-link"
+          data-i18n-pt={ptCD.projectMina}
+          data-i18n-en={enCD.projectMina}
+          data-i18n-aria-pt={`Abrir projeto: ${ptCD.projectMina}`}
+          data-i18n-aria-en={`Open project: ${enCD.projectMina}`}
+          aria-label={`Abrir projeto: ${ptCD.projectMina}`}
+        >
+          {ptCD.projectMina}
+        </a>
+
+        <a
+          href="/sorrisos-de-prata"
+          class="cd-project-link"
+          data-i18n-pt={ptCD.projectPrata}
+          data-i18n-en={enCD.projectPrata}
+          data-i18n-aria-pt={`Abrir projeto: ${ptCD.projectPrata}`}
+          data-i18n-aria-en={`Open project: ${enCD.projectPrata}`}
+          aria-label={`Abrir projeto: ${ptCD.projectPrata}`}
+        >
+          {ptCD.projectPrata}
+        </a>
+      </nav>
+    </section>
+  </main>
+</BaseLayout>

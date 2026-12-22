@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialProjectGallery from '../components/EditorialProjectGallery.astro';
+import { getSlideSrcSet, MINA_SLIDES, SITE_TRANSLATIONS } from '../data/siteContent';
+
+const ptMina = SITE_TRANSLATIONS.pt.mina;
+const enMina = SITE_TRANSLATIONS.en.mina;
+const firstSlide = MINA_SLIDES[0];
+---
+
+<BaseLayout
+  title="Mina, de Costas Marcadas pelo Ouro - 2026 — Abioyê, the director"
+  description="Mina, de Costas Marcadas pelo Ouro (2026) — Direção criativa e pesquisa por Abioyê, the director."
+  preloadImage={firstSlide.src}
+  preloadImageSrcSet={getSlideSrcSet(firstSlide.src)}
+  preloadImageSizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(76vw, 1090px)"
+  preloadDisplayFont={true}
+  themeColor="#ffffff"
+>
+  <EditorialProjectGallery
+    slides={MINA_SLIDES}
+    headlineAriaPt="Mina, de Costas Marcadas pelo Ouro"
+    headlineAriaEn="Mina, Marked on the Back by Gold"
+    line1Pt={ptMina.line1}
+    line1En={enMina.line1}
+    line2Pt={ptMina.line2}
+    line2En={enMina.line2}
+    line3Pt={ptMina.line3}
+    line3En={enMina.line3}
+    col1Pt={ptMina.col1}
+    col1En={enMina.col1}
+    col2Pt={ptMina.col2}
+    col2En={enMina.col2}
+    galleryLabelPt="Galeria Mina, de Costas Marcadas pelo Ouro (10 imagens)"
+    galleryLabelEn="Mina, Marked on the Back by Gold gallery (10 images)"
+    artworkLabelPt="Obra visual: Mina, de Costas Marcadas pelo Ouro. Clique para ampliar em tela cheia ou arraste para o lado para ver as 10 imagens."
+    artworkLabelEn="Visual artwork: Mina, Marked on the Back by Gold. Click to enlarge in full scale or swipe sideways to browse all 10 images."
+  />
+</BaseLayout>

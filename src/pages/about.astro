@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { LINKEDIN_URL, SITE_TRANSLATIONS } from '../data/siteContent';
+
+const ptAbout = SITE_TRANSLATIONS.pt.about;
+const enAbout = SITE_TRANSLATIONS.en.about;
+---
+
+<BaseLayout
+  title="About — Abioyê, the director"
+  description="Graduando em Ciências Sociais pela UFU e em Publicidade e Propaganda pela Uniube. Estrategista de marca, diretor criativo e fundador da Athedirector."
+  themeColor="#ffffff"
+>
+  <main class="about-minimal about-minimal--bio">
+    <!-- Nodes #522:36 (Bio 372.43px, letter-spacing 0.01em, regular weight), #544:10 (Linkedin) & #544:11 (Email) -->
+    <section
+      class="about-minimal__center-wrap"
+      data-i18n-aria-pt="Sobre Abioyê"
+      data-i18n-aria-en="About Abioyê"
+      aria-label="Sobre Abioyê"
+    >
+      <div class="about-minimal__content">
+        <p
+          class="about-minimal__bio"
+          data-i18n-pt={ptAbout.bio}
+          data-i18n-en={enAbout.bio}
+        >
+          {ptAbout.bio}
+        </p>
+
+        <nav class="about-minimal__links" aria-label="Links de contato">
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="about-minimal__contact-link"
+            data-i18n-pt={ptAbout.linkedin}
+            data-i18n-en={enAbout.linkedin}
+          >
+            {ptAbout.linkedin}
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="about-minimal__contact-link"
+            data-i18n-pt={ptAbout.email}
+            data-i18n-en={enAbout.email}
+          >
+            {ptAbout.email}
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

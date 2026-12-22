@@ -1,0 +1,325 @@
+---
+import {
+  getSlideSrcSet,
+  PROJECT_SLIDE_HEIGHT,
+  PROJECT_SLIDE_WIDTH,
+  type EditorialSlide,
+} from '../data/siteContent';
+
+interface Props {
+  slides: readonly EditorialSlide[];
+  headlineAriaPt: string;
+  headlineAriaEn: string;
+  line1Pt: readonly string[];
+  line1En: readonly string[];
+  line2Pt?: readonly string[];
+  line2En?: readonly string[];
+  line3Pt: string;
+  line3En: string;
+  compactHeadline?: boolean;
+  col1Pt?: string;
+  col1En?: string;
+  col2Pt?: string;
+  col2En?: string;
+  col1ParagraphsPt?: readonly (readonly string[])[];
+  col1ParagraphsEn?: readonly (readonly string[])[];
+  galleryLabelPt: string;
+  galleryLabelEn: string;
+  artworkLabelPt: string;
+  artworkLabelEn: string;
+}
+
+const {
+  slides,
+  headlineAriaPt,
+  headlineAriaEn,
+  line1Pt,
+  line1En,
+  line2Pt = [],
+  line2En = [],
+  line3Pt,
+  line3En,
+  compactHeadline = false,
+  col1Pt,
+  col1En,
+  col2Pt,
+  col2En,
+  col1ParagraphsPt,
+  col1ParagraphsEn,
+  galleryLabelPt,
+  galleryLabelEn,
+  artworkLabelPt,
+  artworkLabelEn,
+} = Astro.props;
+
+const ARROW_PREV_PATH =
+  'M-0.000197141 15.5957L-0.000197245 13.2112L29 0L29 2.90002L3.60872 14.4357L29 25.9068L29 28.8713L-0.000197141 15.5957Z';
+const ARROW_NEXT_PATH =
+  'M29.0002 13.2755L29.0002 15.66L0 28.8712L-1.26764e-07 25.9712L25.3913 14.4355L-1.13242e-06 2.96434L-1.26201e-06 -0.000128681L29.0002 13.2755Z';
+
+const INLINE_IMAGE_SIZES =
+  '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(76vw, 1090px)';
+
+const line1Count = Math.max(line1Pt.length, line1En.length);
+const line2Count = Math.max(line2Pt.length, line2En.length);
+const hasStackedParagraphs = Boolean(col1ParagraphsPt && col1ParagraphsPt.length > 0);
+---
+
+<main class="mina-page" data-editorial-gallery>
+  <article class="mina-container">
+    <h1
+      class={`mina-headline${compactHeadline ? ' mina-headline--compact' : ''}`}
+      data-i18n-aria-pt={headlineAriaPt}
+      data-i18n-aria-en={headlineAriaEn}
+      aria-label={headlineAriaPt}
+    >
+      <span class="mina-headline__line">
+        {
+          Array.from({ length: line1Count }).map((_, idx) => (
+            <span
+              data-i18n-pt={line1Pt[idx] ?? ''}
+              data-i18n-en={line1En[idx] ?? ''}
+              class={!line1Pt[idx] ? 'mina-headline__extra-word' : undefined}
+            >
+              {line1Pt[idx] ?? ''}
+            </span>
+          ))
+        }
+      </span>
+      {
+        line2Count > 0 && (
+          <span class="mina-headline__line">
+            {Array.from({ length: line2Count }).map((_, idx) => (
+              <span
+                data-i18n-pt={line2Pt[idx] ?? ''}
+                data-i18n-en={line2En[idx] ?? ''}
+                class={idx >= 2 ? 'mina-headline__extra-word' : undefined}
+              >
+                {line2Pt[idx] ?? ''}
+              </span>
+            ))}
+          </span>
+        )
+      }
+      <span
+        class="mina-headline__line--last"
+        data-i18n-pt={line3Pt}
+        data-i18n-en={line3En}
+      >
+        {line3Pt}
+      </span>
+    </h1>
+
+    <div
+      class={`mina-copy-grid${hasStackedParagraphs ? ' mina-copy-grid--stacked' : ''}`}
+    >
+      {
+        hasStackedParagraphs && col1ParagraphsPt ? (
+          <div class="mina-copy-stack">
+            {col1ParagraphsPt.map((linesPt, pIdx) => {
+              const linesEn = col1ParagraphsEn?.[pIdx] ?? linesPt;
+              return (
+                <p class="mina-copy-col mina-copy-col--lg">
+                  {linesPt.map((linePt, lIdx) => (
+                    <span
+                      class="mina-copy-line"
+                      data-i18n-pt={linePt}
+                      data-i18n-en={linesEn[lIdx] ?? linePt}
+                    >
+                      {linePt}
+                    </span>
+                  ))}
+                </p>
+              );
+            })}
+          </div>
+        ) : (
+          <p
+            class="mina-copy-col"
+            data-i18n-pt={col1Pt ?? ''}
+            data-i18n-en={col1En ?? ''}
+          >
+            {col1Pt}
+          </p>
+        )
+      }
+
+      {
+        col2Pt && col2En ? (
+          <p
+            class="mina-copy-col"
+            data-i18n-pt={col2Pt}
+            data-i18n-en={col2En}
+          >
+            {col2Pt}
+          </p>
+        ) : (
+          <div class="mina-copy-col mina-copy-col--empty" aria-hidden="true" />
+        )
+      }
+    </div>
+
+    <div
+      class="mina-gallery"
+      aria-roledescription="carousel"
+      data-i18n-aria-pt={galleryLabelPt}
+      data-i18n-aria-en={galleryLabelEn}
+      aria-label={galleryLabelPt}
+    >
+      <button
+        type="button"
+        class="mina-arrow mina-arrow--prev"
+        data-gallery-prev
+        data-i18n-aria-pt="Imagem anterior"
+        data-i18n-aria-en="Previous image"
+        aria-label="Imagem anterior"
+      >
+        <svg viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d={ARROW_PREV_PATH} fill="currentColor" />
+        </svg>
+      </button>
+
+      <figure
+        class="mina-artwork protected-media"
+        data-gallery-artwork
+        tabindex="0"
+        role="button"
+        aria-haspopup="dialog"
+        data-i18n-aria-pt={artworkLabelPt}
+        data-i18n-aria-en={artworkLabelEn}
+        aria-label={artworkLabelPt}
+      >
+        <div class="mina-carousel__track" data-gallery-track>
+          {
+            slides.map((slide, idx) => (
+              <div
+                class="mina-carousel__slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${idx + 1} / ${slides.length}`}
+              >
+                <img
+                  src={slide.src}
+                  srcset={getSlideSrcSet(slide.src)}
+                  sizes={INLINE_IMAGE_SIZES}
+                  width={PROJECT_SLIDE_WIDTH}
+                  height={PROJECT_SLIDE_HEIGHT}
+                  alt={slide.altPt}
+                  data-i18n-alt-pt={slide.altPt}
+                  data-i18n-alt-en={slide.altEn}
+                  class="mina-artwork__img"
+                  fetchpriority={idx === 0 ? 'high' : 'auto'}
+                  loading={idx <= 1 || idx === slides.length - 1 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  draggable="false"
+                />
+              </div>
+            ))
+          }
+        </div>
+      </figure>
+
+      <button
+        type="button"
+        class="mina-arrow mina-arrow--next"
+        data-gallery-next
+        data-i18n-aria-pt="Próxima imagem"
+        data-i18n-aria-en="Next image"
+        aria-label="Próxima imagem"
+      >
+        <svg viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d={ARROW_NEXT_PATH} fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+  </article>
+
+  <div
+    class="mina-lightbox protected-media"
+    data-gallery-lightbox
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    data-i18n-aria-pt="Visualização em tamanho real (Full Scale)"
+    data-i18n-aria-en="Full-scale image viewer"
+    aria-label="Visualização em tamanho real (Full Scale)"
+  >
+    <button
+      type="button"
+      class="mina-lightbox__close"
+      data-gallery-lb-close
+      data-i18n-aria-pt="Fechar visualização em tela cheia"
+      data-i18n-aria-en="Close full-scale view"
+      aria-label="Fechar visualização em tela cheia"
+    >
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path
+          d="M19 5L5 19M5 5L19 19"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="square"
+        />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="mina-lightbox__arrow mina-lightbox__arrow--prev"
+      data-gallery-lb-prev
+      data-i18n-aria-pt="Imagem anterior em tela cheia"
+      data-i18n-aria-en="Previous full-scale image"
+      aria-label="Imagem anterior em tela cheia"
+    >
+      <svg viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d={ARROW_PREV_PATH} fill="currentColor" />
+      </svg>
+    </button>
+
+    <div class="mina-lightbox__viewport" data-gallery-lb-viewport>
+      <div class="mina-lightbox__track" data-gallery-lb-track>
+        {
+          slides.map((slide, idx) => (
+            <div
+              class="mina-lightbox__slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${idx + 1} / ${slides.length}`}
+            >
+              <img
+                src={slide.src}
+                srcset={getSlideSrcSet(slide.src)}
+                sizes="100vw"
+                width={PROJECT_SLIDE_WIDTH}
+                height={PROJECT_SLIDE_HEIGHT}
+                alt={slide.altPt}
+                data-i18n-alt-pt={slide.altPt}
+                data-i18n-alt-en={slide.altEn}
+                class="mina-lightbox__img"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="mina-lightbox__arrow mina-lightbox__arrow--next"
+      data-gallery-lb-next
+      data-i18n-aria-pt="Próxima imagem em tela cheia"
+      data-i18n-aria-en="Next full-scale image"
+      aria-label="Próxima imagem em tela cheia"
+    >
+      <svg viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d={ARROW_NEXT_PATH} fill="currentColor" />
+      </svg>
+    </button>
+  </div>
+</main>
+
+<script>
+  import '../scripts/editorialGallery';
+</script>
