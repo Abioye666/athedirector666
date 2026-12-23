@@ -12,17 +12,10 @@ interface Props {
   headlineAriaEn: string;
   line1Pt: readonly string[];
   line1En: readonly string[];
-  line2Pt?: readonly string[];
-  line2En?: readonly string[];
-  line3Pt: string;
-  line3En: string;
-  compactHeadline?: boolean;
-  col1Pt?: string;
-  col1En?: string;
-  col2Pt?: string;
-  col2En?: string;
-  col1ParagraphsPt?: readonly (readonly string[])[];
-  col1ParagraphsEn?: readonly (readonly string[])[];
+  line2Pt: string;
+  line2En: string;
+  paragraphsPt: readonly (readonly string[])[];
+  paragraphsEn: readonly (readonly string[])[];
   galleryLabelPt: string;
   galleryLabelEn: string;
   artworkLabelPt: string;
@@ -35,17 +28,10 @@ const {
   headlineAriaEn,
   line1Pt,
   line1En,
-  line2Pt = [],
-  line2En = [],
-  line3Pt,
-  line3En,
-  compactHeadline = false,
-  col1Pt,
-  col1En,
-  col2Pt,
-  col2En,
-  col1ParagraphsPt,
-  col1ParagraphsEn,
+  line2Pt,
+  line2En,
+  paragraphsPt,
+  paragraphsEn,
   galleryLabelPt,
   galleryLabelEn,
   artworkLabelPt,
@@ -61,14 +47,12 @@ const INLINE_IMAGE_SIZES =
   '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(76vw, 1090px)';
 
 const line1Count = Math.max(line1Pt.length, line1En.length);
-const line2Count = Math.max(line2Pt.length, line2En.length);
-const hasStackedParagraphs = Boolean(col1ParagraphsPt && col1ParagraphsPt.length > 0);
 ---
 
 <main class="mina-page" data-editorial-gallery>
   <article class="mina-container">
     <h1
-      class={`mina-headline${compactHeadline ? ' mina-headline--compact' : ''}`}
+      class="mina-headline"
       data-i18n-aria-pt={headlineAriaPt}
       data-i18n-aria-en={headlineAriaEn}
       aria-label={headlineAriaPt}
@@ -79,84 +63,42 @@ const hasStackedParagraphs = Boolean(col1ParagraphsPt && col1ParagraphsPt.length
             <span
               data-i18n-pt={line1Pt[idx] ?? ''}
               data-i18n-en={line1En[idx] ?? ''}
-              class={!line1Pt[idx] ? 'mina-headline__extra-word' : undefined}
             >
               {line1Pt[idx] ?? ''}
             </span>
           ))
         }
       </span>
-      {
-        line2Count > 0 && (
-          <span class="mina-headline__line">
-            {Array.from({ length: line2Count }).map((_, idx) => (
-              <span
-                data-i18n-pt={line2Pt[idx] ?? ''}
-                data-i18n-en={line2En[idx] ?? ''}
-                class={idx >= 2 ? 'mina-headline__extra-word' : undefined}
-              >
-                {line2Pt[idx] ?? ''}
-              </span>
-            ))}
-          </span>
-        )
-      }
       <span
         class="mina-headline__line--last"
-        data-i18n-pt={line3Pt}
-        data-i18n-en={line3En}
+        data-i18n-pt={line2Pt}
+        data-i18n-en={line2En}
       >
-        {line3Pt}
+        {line2Pt}
       </span>
     </h1>
 
-    <div
-      class={`mina-copy-grid${hasStackedParagraphs ? ' mina-copy-grid--stacked' : ''}`}
-    >
-      {
-        hasStackedParagraphs && col1ParagraphsPt ? (
-          <div class="mina-copy-stack">
-            {col1ParagraphsPt.map((linesPt, pIdx) => {
-              const linesEn = col1ParagraphsEn?.[pIdx] ?? linesPt;
-              return (
-                <p class="mina-copy-col mina-copy-col--lg">
-                  {linesPt.map((linePt, lIdx) => (
-                    <span
-                      class="mina-copy-line"
-                      data-i18n-pt={linePt}
-                      data-i18n-en={linesEn[lIdx] ?? linePt}
-                    >
-                      {linePt}
-                    </span>
-                  ))}
-                </p>
-              );
-            })}
-          </div>
-        ) : (
-          <p
-            class="mina-copy-col"
-            data-i18n-pt={col1Pt ?? ''}
-            data-i18n-en={col1En ?? ''}
-          >
-            {col1Pt}
-          </p>
-        )
-      }
-
-      {
-        col2Pt && col2En ? (
-          <p
-            class="mina-copy-col"
-            data-i18n-pt={col2Pt}
-            data-i18n-en={col2En}
-          >
-            {col2Pt}
-          </p>
-        ) : (
-          <div class="mina-copy-col mina-copy-col--empty" aria-hidden="true" />
-        )
-      }
+    <div class="mina-copy-grid">
+      <div class="mina-copy-stack">
+        {
+          paragraphsPt.map((linesPt, pIdx) => {
+            const linesEn = paragraphsEn[pIdx] ?? linesPt;
+            return (
+              <p class="mina-copy-col">
+                {linesPt.map((linePt, lIdx) => (
+                  <span
+                    class="mina-copy-line"
+                    data-i18n-pt={linePt}
+                    data-i18n-en={linesEn[lIdx] ?? linePt}
+                  >
+                    {linePt}
+                  </span>
+                ))}
+              </p>
+            );
+          })
+        }
+      </div>
     </div>
 
     <div
@@ -286,8 +228,8 @@ const hasStackedParagraphs = Boolean(col1ParagraphsPt && col1ParagraphsPt.length
               aria-label={`${idx + 1} / ${slides.length}`}
             >
               <img
-                src={slide.src}
-                srcset={getSlideSrcSet(slide.src)}
+                data-lb-src={slide.src}
+                data-lb-srcset={getSlideSrcSet(slide.src)}
                 sizes="100vw"
                 width={PROJECT_SLIDE_WIDTH}
                 height={PROJECT_SLIDE_HEIGHT}
@@ -295,7 +237,6 @@ const hasStackedParagraphs = Boolean(col1ParagraphsPt && col1ParagraphsPt.length
                 data-i18n-alt-pt={slide.altPt}
                 data-i18n-alt-en={slide.altEn}
                 class="mina-lightbox__img"
-                loading="lazy"
                 decoding="async"
                 draggable="false"
               />

@@ -97,7 +97,7 @@
     if (
       target instanceof Element &&
       target.closest(
-        'img, svg, figure, picture, .protected-media, .home-hero, .mina-gallery, .mina-lightbox'
+        'img, svg, figure, picture, .protected-media, .mina-gallery, .mina-lightbox'
       )
     ) {
       event.preventDefault();

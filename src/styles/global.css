@@ -2,7 +2,6 @@
    1. SELF-HOSTED TYPOGRAPHY (Zero External Requests — Strict CSP Compliant)
    ============================================================================================ */
 
-/* GT Walsheim Regular (400) — Editorial body & navigation */
 @font-face {
   font-family: 'GT Walsheim';
   src: url('/fonts/GT-Walsheim-Regular.otf') format('opentype');
@@ -11,7 +10,6 @@
   font-display: swap;
 }
 
-/* GT Walsheim Bold (700) — Strong emphasis */
 @font-face {
   font-family: 'GT Walsheim';
   src: url('/fonts/GT-Walsheim-Bold.otf') format('opentype');
@@ -20,7 +18,6 @@
   font-display: swap;
 }
 
-/* Archivo Black Regular (400) — Display hero typography */
 @font-face {
   font-family: 'Archivo Black';
   src: url('/fonts/Archivo-Black-latin-ext.woff2') format('woff2');
@@ -51,9 +48,8 @@
   --font-sans: 'GT Walsheim', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display: 'Archivo Black', Impact, 'Arial Black', sans-serif;
   --bg-surface: #ffffff;
-  --bg-hero-fallback: #14284b;
+  --text-pure: #000000;
   --text-editorial: #1e1e1e;
-  --text-inverse: #ffffff;
   --edge-offset: clamp(20px, 4.4444vw, 96px);
   --editorial-measure: 19.5625rem;
   --about-measure: 23.2769rem;
@@ -111,7 +107,6 @@ figure,
 
 html.is-capture-blocked img,
 html.is-capture-blocked .protected-media,
-html.is-capture-blocked .home-hero__bg,
 html.is-capture-blocked .mina-artwork,
 html.is-capture-blocked .mina-lightbox {
   filter: brightness(0) !important;
@@ -182,24 +177,9 @@ html.is-capture-blocked .mina-lightbox {
   font-size: var(--editorial-font-size);
   line-height: 1.15;
   letter-spacing: -0.04em;
+  color: var(--text-editorial);
   user-select: none;
   -webkit-user-select: none;
-}
-
-.lang-switch--dark {
-  color: var(--text-inverse);
-}
-
-.lang-switch--light {
-  color: var(--text-editorial);
-}
-
-.lang-switch--bottom-right {
-  top: auto;
-  bottom: calc(var(--edge-offset) + env(safe-area-inset-bottom));
-  right: calc(var(--edge-offset) + env(safe-area-inset-right));
-  color: #ffffff;
-  mix-blend-mode: difference;
 }
 
 .lang-switch__btn {
@@ -244,93 +224,91 @@ html.is-capture-blocked .mina-lightbox {
 }
 
 /* ============================================================================================
-   4. HOME HERO
+   4. MINIMAL HOME PAGE (Figma 603:10 — Pure White, Zero Image Payload)
    ============================================================================================ */
 
-.home-hero {
+.home-minimal {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 420px;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--bg-surface);
-}
-
-.home-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.home-hero__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  pointer-events: none;
-  z-index: 0;
-  transform: scale(1.015);
-}
-
-.home-hero__nav {
-  position: absolute;
-  z-index: 2;
+  color: var(--text-pure);
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.1111vw, 16px);
-  mix-blend-mode: difference;
-}
-
-.home-hero__nav--bottom-left {
-  bottom: calc(var(--edge-offset) + env(safe-area-inset-bottom));
-  left: calc(var(--edge-offset) + env(safe-area-inset-left));
+  justify-content: space-between;
   align-items: flex-start;
+  gap: clamp(3rem, 8vh, 6rem);
+  padding-top: calc(var(--edge-offset) + env(safe-area-inset-top));
+  padding-bottom: calc(var(--edge-offset) + env(safe-area-inset-bottom));
+  padding-left: calc(var(--edge-offset) + env(safe-area-inset-left));
+  padding-right: calc(var(--edge-offset) + env(safe-area-inset-right));
 }
 
-.home-hero__nav--top-right {
-  top: calc(var(--edge-offset) + env(safe-area-inset-top));
-  right: calc(var(--edge-offset) + env(safe-area-inset-right));
-  align-items: flex-end;
+.home-minimal__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(18px, 1.8vw, 26px);
+  max-width: calc(100vw - (var(--edge-offset) * 2) - 4.75rem);
 }
 
-.home-hero__link {
+.home-minimal__brand {
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: var(--editorial-font-size);
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: -0.04em;
-  color: var(--text-inverse);
-  opacity: 0.96;
+  color: var(--text-pure);
+}
+
+.home-minimal__tagline {
+  width: min(12.625rem, calc(100vw - (var(--edge-offset) * 2) - 4.75rem));
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--editorial-font-size);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  color: var(--text-pure);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.home-minimal__tagline-row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.home-minimal__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(4px, 0.45vw, 8px);
+}
+
+.home-minimal__link {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--editorial-font-size);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  color: var(--text-pure);
   padding-block: 2px;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.home-hero__link--indent-right {
-  margin-left: clamp(60px, 6.2vw, 92px);
-}
-
-.home-hero__link--indent-left {
-  margin-right: clamp(60px, 6.2vw, 92px);
-}
-
-.home-hero__link:hover,
-.home-hero__link:focus-visible {
-  opacity: 1;
+.home-minimal__link:hover,
+.home-minimal__link:focus-visible {
+  opacity: 0.6;
   transform: translateX(3px);
 }
 
-.home-hero__nav--top-right .home-hero__link:hover,
-.home-hero__nav--top-right .home-hero__link:focus-visible {
-  transform: translateX(-3px);
-}
-
-.home-hero__link:focus-visible {
-  outline: 1px solid rgba(255, 255, 255, 0.85);
+.home-minimal__link:focus-visible {
+  outline: 1px solid var(--text-pure);
   outline-offset: 4px;
 }
 
@@ -485,20 +463,11 @@ html.is-capture-blocked .mina-lightbox {
   letter-spacing: -0.04em;
   line-height: 1.15;
   text-align: justify;
-  font-size: clamp(1.1rem, 8.8073cqi, 9.5rem);
+  font-size: clamp(1.05rem, 6.85cqi, 7.6rem);
   word-break: break-word;
 }
 
 html[data-lang='en'] .mina-headline {
-  font-size: clamp(1rem, 8.15cqi, 8.8rem);
-}
-
-/* Sorrisos de Prata 2-line chapter headline fits 100% width cleanly */
-.mina-headline--compact {
-  font-size: clamp(1.05rem, 6.85cqi, 7.6rem);
-}
-
-html[data-lang='en'] .mina-headline--compact {
   font-size: clamp(1rem, 6.2cqi, 6.9rem);
 }
 
@@ -510,24 +479,15 @@ html[data-lang='en'] .mina-headline--compact {
   white-space: nowrap;
 }
 
-.mina-headline__extra-word:empty {
-  display: none;
-}
-
 .mina-headline__line--last {
   display: block;
   text-align: left;
 }
 
 .mina-copy-grid {
-  margin-top: clamp(2.25rem, 9.4651cqi, 6.45rem);
+  margin-top: clamp(2rem, 5.5cqi, 4rem);
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.5rem, 4vw, 2rem);
-}
-
-.mina-copy-grid--stacked {
-  margin-top: clamp(2rem, 5.5cqi, 4rem);
 }
 
 .mina-copy-stack {
@@ -539,16 +499,12 @@ html[data-lang='en'] .mina-headline--compact {
 .mina-copy-col {
   font-family: var(--font-sans);
   font-weight: 400;
-  font-size: var(--editorial-font-size);
+  font-size: clamp(15.5px, 1.25vw, 18px);
   line-height: 1.15;
   letter-spacing: -0.04em;
   text-align: justify;
   color: var(--text-editorial);
   opacity: 0.77;
-}
-
-.mina-copy-col--lg {
-  font-size: clamp(15.5px, 1.25vw, 18px);
 }
 
 .mina-copy-line {
@@ -822,10 +778,10 @@ body.is-lightbox-open {
 }
 
 /* ============================================================================================
-   8. RESPONSIVE BREAKPOINTS (MOBILE STACKED GALLERY — NO ARROWS)
+   8. RESPONSIVE BREAKPOINTS
    ============================================================================================ */
 
-/* Mobile (< 768px): Remove arrows and stack all editorial images vertically one below the other */
+/* Mobile (< 768px): Remove carousel arrows and stack editorial images vertically */
 @media (max-width: 767px) {
   .mina-container {
     padding-inline: 0;
@@ -880,7 +836,7 @@ body.is-lightbox-open {
 }
 
 @media (pointer: coarse) {
-  .home-hero__link {
+  .home-minimal__link {
     padding-block: 5px;
   }
 
@@ -936,15 +892,11 @@ body.is-lightbox-open {
     --editorial-font-size: 14px;
   }
 
-  .home-hero {
-    min-height: 300px;
-  }
-
-  .home-hero__nav {
+  .home-minimal__nav {
     gap: 2px;
   }
 
-  .home-hero__link {
+  .home-minimal__link {
     padding-block: 2px;
   }
 

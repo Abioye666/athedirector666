@@ -1,7 +1,7 @@
 /**
  * Shared editorial gallery & full-scale lightbox controller.
  * Mounts automatically on any `[data-editorial-gallery]` root element.
- * Desktop (>= 768px): horizontal carousel with arrows + lightbox.
+ * Desktop (>= 768px): horizontal carousel with arrows + on-demand lightbox hydration.
  * Mobile (< 768px): vertical stack without arrows; tapping any image opens lightbox at that index.
  */
 (() => {
@@ -35,6 +35,19 @@
     const transitionCurve = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
     const isMobileStack = () => mobileStackQuery.matches;
 
+    const hydrateImage = (img: Element | null | undefined) => {
+      if (!(img instanceof HTMLImageElement)) return;
+      if (img.dataset.lbSrc && !img.getAttribute('src')) {
+        img.src = img.dataset.lbSrc;
+      }
+      if (img.dataset.lbSrcset && !img.getAttribute('srcset')) {
+        img.srcset = img.dataset.lbSrcset;
+      }
+      if (img.loading === 'lazy') {
+        img.loading = 'eager';
+      }
+    };
+
     const warmTrackImages = (targetTrack: HTMLElement, centerIdx: number) => {
       const indices = [
         centerIdx,
@@ -43,10 +56,7 @@
         (centerIdx + 2) % totalSlides,
       ];
       for (const idx of indices) {
-        const img = targetTrack.children[idx]?.querySelector('img');
-        if (img instanceof HTMLImageElement && img.loading === 'lazy') {
-          img.loading = 'eager';
-        }
+        hydrateImage(targetTrack.children[idx]?.querySelector('img'));
       }
     };
 
@@ -135,7 +145,6 @@
       closeLightbox();
     });
 
-    // Mobile stacked slides: tapping any slide opens lightbox directly on that image
     Array.from(track.children).forEach((slide, slideIdx) => {
       slide.addEventListener('click', () => {
         if (isMobileStack()) {

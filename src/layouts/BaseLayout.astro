@@ -10,31 +10,21 @@ interface Props {
   preloadImageSizes?: string;
   preloadDisplayFont?: boolean;
   themeColor?: string;
-  variant?: 'dark' | 'light';
   showTopBioLink?: boolean;
-  langSwitchPosition?: 'top-right' | 'bottom-right';
 }
 
 const {
-  title = 'Abioyê, the director — Creative Director & Brand Strategist',
-  description = SITE_TRANSLATIONS.en.topBio.full,
+  title = 'ABIOYÊ — Direção Criativa e histórias visuais',
+  description = SITE_TRANSLATIONS.pt.topBio.full,
   preloadImage,
   preloadImageSrcSet,
   preloadImageSizes,
   preloadDisplayFont = false,
   themeColor = '#ffffff',
-  variant = 'light',
   showTopBioLink = true,
-  langSwitchPosition = 'top-right',
 } = Astro.props;
 
-const CANONICAL_ALIASES: Record<string, string> = {
-  '/prata': '/sorrisos-de-prata',
-  '/work': '/creative-direction',
-};
-
-const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const canonicalPath = CANONICAL_ALIASES[normalizedPath] ?? normalizedPath;
+const canonicalPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site).href : undefined;
 ---
 
@@ -136,9 +126,9 @@ const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site).href : unde
       )
     }
 
-    <!-- Bilingual Switcher (PT / EN) -->
+    <!-- Top-Right Bilingual Switcher (PT / EN) -->
     <div
-      class={`lang-switch lang-switch--${variant}${langSwitchPosition === 'bottom-right' ? ' lang-switch--bottom-right' : ''}`}
+      class="lang-switch"
       role="group"
       aria-label="Language selector / Seletor de idioma"
     >

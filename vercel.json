@@ -5,6 +5,18 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/work",
+      "destination": "/creative-direction",
+      "permanent": true
+    },
+    {
+      "source": "/prata",
+      "destination": "/sorrisos-de-prata",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

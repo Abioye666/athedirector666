@@ -1,14 +1,6 @@
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/athedirector/';
 export const INSTAGRAM_URL = 'https://www.instagram.com/athedirector/';
 
-export const HERO_IMAGE = {
-  src: '/images/home-wallpaper.webp',
-  src1100: '/images/home-wallpaper-1100.webp',
-  srcSet: '/images/home-wallpaper-1100.webp 1100w, /images/home-wallpaper.webp 2048w',
-  width: 2048,
-  height: 1152,
-} as const;
-
 export const PROJECT_SLIDE_WIDTH = 2048;
 export const PROJECT_SLIDE_HEIGHT = 1152;
 
@@ -118,15 +110,15 @@ export const PRATA_SLIDES: readonly EditorialSlide[] = [
 export const SITE_TRANSLATIONS = {
   pt: {
     topBio: {
-      prefix: 'Abioyê. ',
-      phrases: ['Art Direction', 'Visual Storytelling'] as readonly string[],
-      suffixes: [' & ', ''] as readonly string[],
       full: 'Abioyê. Art Direction & Visual Storytelling',
     },
-    nav: {
-      creativeDirection: 'Creative direction',
-      about: 'About',
-      instagram: 'Instagram',
+    home: {
+      brand: 'ABIOYÊ',
+      taglineAria: 'Direção Criativa e histórias visuais',
+      line1Left: 'Direção Criativa',
+      line1Right: 'e',
+      line2Left: 'histórias',
+      line2Right: 'visuais',
     },
     about: {
       bio: 'Graduando em Ciências Sociais pela Universidade Federal de Uberlândia (UFU) e em Publicidade e Propaganda pela Universidade de Uberaba (Uniube). Tem forte interesse e foco de pesquisa na área de Antropologia do Consumo, investigando as interseções entre cultura, linguagem e comportamento humano aplicados às dinâmicas de mercado. No âmbito profissional, possui 8 anos de experiência atuando como estrategista de marca e diretor criativo nos mercados B2B e B2C. É fundador e idealizador da athedirector, estúdio de criação, pesquisa & cultura, consultoria independente de marca e estratégia criativa, onde desenvolve projetos de ponta a ponta, da pesquisa multidisciplinar e análise de comportamento.',
@@ -139,8 +131,7 @@ export const SITE_TRANSLATIONS = {
     },
     mina: {
       line1: ['Mina,', 'de', 'Costas'] as readonly string[],
-      line2: [] as readonly string[],
-      line3: 'Marcadas pelo Ouro',
+      line2: 'Marcadas pelo Ouro',
       paragraphs: [
         [
           'Mina, de costas marcadas pelo ouro foi uma idealização editorial para complementar toda a cultura por trás da athedirector, estúdio de criação, pesquisa & cultura, que carrega o ouro como principal elemento de sua marca. conceituado em cima de costa da mina (áfrica ocidental), tem como objetivo traduzir em imagens toda a força cultural que essa simbologia pertence ao estúdio. onde povos africanos foram escravizados e explorados nos séculos ix e x.',
@@ -152,8 +143,7 @@ export const SITE_TRANSLATIONS = {
     },
     prata: {
       line1: ['CAP.', '01', '·', 'PRÉ'] as readonly string[],
-      line2: [] as readonly string[],
-      line3: 'PRODUÇÃO · B&W STUDY',
+      line2: 'PRODUÇÃO · B&W STUDY',
       paragraphs: [
         [
           'O metal que inventou a fotografia saiu da placa e ocupou o corpo.',
@@ -170,15 +160,15 @@ export const SITE_TRANSLATIONS = {
   },
   en: {
     topBio: {
-      prefix: 'Abioyê. ',
-      phrases: ['Art Direction', 'Visual Storytelling'] as readonly string[],
-      suffixes: [' & ', ''] as readonly string[],
       full: 'Abioyê. Art Direction & Visual Storytelling',
     },
-    nav: {
-      creativeDirection: 'Creative direction',
-      about: 'About',
-      instagram: 'Instagram',
+    home: {
+      brand: 'ABIOYÊ',
+      taglineAria: 'Creative Direction & visual stories',
+      line1Left: 'Creative Direction',
+      line1Right: '&',
+      line2Left: 'visual',
+      line2Right: 'stories',
     },
     about: {
       bio: 'Undergraduate in Social Sciences at the Federal University of Uberlândia (UFU) and in Advertising and Marketing at the University of Uberaba (Uniube). He has a strong research focus on the Anthropology of Consumption, investigating the intersections between culture, language, and human behavior applied to market dynamics. Professionally, he brings 8 years of experience as a brand strategist and creative director across B2B and B2C markets. He is the founder and creator of athedirector, creative, research & culture studio, an independent brand and creative strategy consultancy where he develops end-to-end projects, from multidisciplinary research to behavioral analysis.',
@@ -191,8 +181,7 @@ export const SITE_TRANSLATIONS = {
     },
     mina: {
       line1: ['Mina,', 'Marked', 'on'] as readonly string[],
-      line2: [] as readonly string[],
-      line3: 'the Back by Gold',
+      line2: 'the Back by Gold',
       paragraphs: [
         [
           'Mina, marked on the back by gold was an editorial conception created to complement the entire culture behind athedirector, creative, research & culture studio, which carries gold as the core element of its brand. conceptualized upon the mina coast (west africa), its goal is to translate into images the full cultural power that this symbolism holds for the studio—where african peoples were enslaved and exploited in the 9th and 10th centuries.',
@@ -204,8 +193,7 @@ export const SITE_TRANSLATIONS = {
     },
     prata: {
       line1: ['CH.', '01', '·', 'PRE'] as readonly string[],
-      line2: [] as readonly string[],
-      line3: 'PRODUCTION · B&W STUDY',
+      line2: 'PRODUCTION · B&W STUDY',
       paragraphs: [
         [
           'The metal that invented photography left the plate and occupied the body.',

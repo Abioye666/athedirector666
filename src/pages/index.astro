@@ -1,66 +1,72 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { HERO_IMAGE, INSTAGRAM_URL, SITE_TRANSLATIONS } from '../data/siteContent';
+import { INSTAGRAM_URL, SITE_TRANSLATIONS } from '../data/siteContent';
+
+const ptHome = SITE_TRANSLATIONS.pt.home;
+const enHome = SITE_TRANSLATIONS.en.home;
 ---
 
 <BaseLayout
-  title="Abioyê, the director — Creative Director & Brand Strategist"
-  description={SITE_TRANSLATIONS.en.topBio.full}
-  preloadImage={HERO_IMAGE.src}
-  preloadImageSrcSet={HERO_IMAGE.srcSet}
-  preloadImageSizes="100vw"
+  title="ABIOYÊ — Direção Criativa e histórias visuais"
+  description="ABIOYÊ — Direção Criativa e histórias visuais."
   themeColor="#ffffff"
-  variant="light"
   showTopBioLink={false}
-  langSwitchPosition="bottom-right"
 >
-  <main class="home-hero protected-media">
-    <img
-      src={HERO_IMAGE.src}
-      srcset={HERO_IMAGE.srcSet}
-      sizes="100vw"
-      width={HERO_IMAGE.width}
-      height={HERO_IMAGE.height}
-      alt="Formas orgânicas pretas granuladas sobre fundo branco — Abioyê, the director"
-      data-i18n-alt-pt="Formas orgânicas pretas granuladas sobre fundo branco — Abioyê, the director"
-      data-i18n-alt-en="Grainy black organic shapes on white background — Abioyê, the director"
-      class="home-hero__bg"
-      fetchpriority="high"
-      decoding="async"
-      draggable="false"
-    />
+  <main class="home-minimal">
+    <!-- Top-Left Identity Block (Figma 606:924 & 606:930) -->
+    <header class="home-minimal__header">
+      <h1 class="home-minimal__brand">{ptHome.brand}</h1>
 
-    <!-- Top-Right Mirrored Staggered Navigation (Figma 603:16..18) -->
-    <nav class="home-hero__nav home-hero__nav--top-right" aria-label="Navegação superior">
-      <a href="/creative-direction" class="home-hero__link">
-        Creative direction
-      </a>
-      <a href="/about" class="home-hero__link home-hero__link--indent-left">
-        About
-      </a>
-      <a
-        href={INSTAGRAM_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="home-hero__link"
+      <p
+        class="home-minimal__tagline"
+        data-i18n-aria-pt={ptHome.taglineAria}
+        data-i18n-aria-en={enHome.taglineAria}
+        aria-label={ptHome.taglineAria}
       >
-        Instagram
-      </a>
-    </nav>
+        <span class="home-minimal__tagline-row">
+          <span
+            data-i18n-pt={ptHome.line1Left}
+            data-i18n-en={enHome.line1Left}
+          >
+            {ptHome.line1Left}
+          </span>
+          <span
+            data-i18n-pt={ptHome.line1Right}
+            data-i18n-en={enHome.line1Right}
+          >
+            {ptHome.line1Right}
+          </span>
+        </span>
+        <span class="home-minimal__tagline-row">
+          <span
+            data-i18n-pt={ptHome.line2Left}
+            data-i18n-en={enHome.line2Left}
+          >
+            {ptHome.line2Left}
+          </span>
+          <span
+            data-i18n-pt={ptHome.line2Right}
+            data-i18n-en={enHome.line2Right}
+          >
+            {ptHome.line2Right}
+          </span>
+        </span>
+      </p>
+    </header>
 
-    <!-- Bottom-Left Staggered Navigation (Figma 603:13..15) -->
-    <nav class="home-hero__nav home-hero__nav--bottom-left" aria-label="Navegação principal">
-      <a href="/creative-direction" class="home-hero__link">
+    <!-- Bottom-Left Navigation (Figma 606:925..927) -->
+    <nav class="home-minimal__nav" aria-label="Navegação principal">
+      <a href="/creative-direction" class="home-minimal__link">
         Creative direction
       </a>
-      <a href="/about" class="home-hero__link home-hero__link--indent-right">
+      <a href="/about" class="home-minimal__link">
         About
       </a>
       <a
         href={INSTAGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        class="home-hero__link"
+        class="home-minimal__link"
       >
         Instagram
       </a>
