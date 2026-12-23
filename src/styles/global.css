@@ -88,6 +88,7 @@ button {
 }
 
 img,
+video,
 svg,
 figure,
 .protected-media {
@@ -100,6 +101,7 @@ figure,
 }
 
 html.is-capture-blocked img,
+html.is-capture-blocked video,
 html.is-capture-blocked .protected-media,
 html.is-capture-blocked .mina-artwork,
 html.is-capture-blocked .mina-lightbox {
@@ -176,6 +178,11 @@ html.is-capture-blocked .mina-lightbox {
   -webkit-user-select: none;
 }
 
+.lang-switch--bottom-right {
+  top: auto;
+  bottom: calc(var(--edge-offset) + env(safe-area-inset-bottom));
+}
+
 .lang-switch__btn {
   position: relative;
   border: 0;
@@ -218,7 +225,7 @@ html.is-capture-blocked .mina-lightbox {
 }
 
 /* ============================================================================================
-   4. MINIMAL HOME PAGE (Figma 603:10 — Pure White, Zero Image Payload)
+   4. MINIMAL HOME PAGE (Figma 603:10 — Pure White + Corner Video 609:952)
    ============================================================================================ */
 
 .home-minimal {
@@ -232,7 +239,7 @@ html.is-capture-blocked .mina-lightbox {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: clamp(3rem, 8vh, 6rem);
+  gap: clamp(2rem, 6vh, 4.5rem);
   padding-top: calc(var(--edge-offset) + env(safe-area-inset-top));
   padding-bottom: calc(var(--edge-offset) + env(safe-area-inset-bottom));
   padding-left: calc(var(--edge-offset) + env(safe-area-inset-left));
@@ -244,7 +251,7 @@ html.is-capture-blocked .mina-lightbox {
   flex-direction: column;
   align-items: flex-start;
   gap: clamp(18px, 1.8vw, 26px);
-  max-width: calc(100vw - (var(--edge-offset) * 2) - 4.75rem);
+  max-width: calc(100vw - (var(--edge-offset) * 2));
 }
 
 .home-minimal__brand {
@@ -257,7 +264,7 @@ html.is-capture-blocked .mina-lightbox {
 }
 
 .home-minimal__tagline {
-  width: min(12.625rem, calc(100vw - (var(--edge-offset) * 2) - 4.75rem));
+  width: min(12.625rem, calc(100vw - (var(--edge-offset) * 2)));
   font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--editorial-font-size);
@@ -275,6 +282,32 @@ html.is-capture-blocked .mina-lightbox {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.75rem;
+}
+
+/* Mobile (< 768px): Left-aligned between top header and bottom nav */
+.home-minimal__media {
+  position: relative;
+  align-self: flex-start;
+  width: clamp(210px, 72vw, 313px);
+  aspect-ratio: 313 / 199;
+  overflow: hidden;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.home-minimal__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.home-minimal__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
 }
 
 .home-minimal__nav {
@@ -841,6 +874,14 @@ body.is-lightbox-open {
 }
 
 @media (min-width: 768px) {
+  /* Desktop (>= 768px): Exact Figma 609:952 top-right placement (313x199 at 1440px) */
+  .home-minimal__media {
+    position: absolute;
+    top: calc(var(--edge-offset) + env(safe-area-inset-top));
+    right: calc(var(--edge-offset) + env(safe-area-inset-right));
+    width: clamp(230px, 21.736vw, 340px);
+  }
+
   .mina-copy-grid {
     grid-template-columns: 1fr 1fr;
     column-gap: clamp(16px, 1.8348cqi, 28px);

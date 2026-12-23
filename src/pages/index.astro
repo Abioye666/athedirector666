@@ -10,8 +10,10 @@ const enHome = SITE_TRANSLATIONS.en.home;
   title="ABIOYÊ — Direção Criativa e histórias visuais"
   description="ABIOYÊ — Direção Criativa e histórias visuais."
   preloadNohemiRegular={true}
+  preloadImage="/images/home-video-poster.webp"
   themeColor="#ffffff"
   showTopBioLink={false}
+  langSwitchPosition="bottom-right"
 >
   <main class="home-minimal">
     <!-- Top-Left Identity Block (Figma 606:924 & 606:930) -->
@@ -54,6 +56,29 @@ const enHome = SITE_TRANSLATIONS.en.home;
         </span>
       </p>
     </header>
+
+    <!-- Editorial Loop Video (Figma 609:952 — Top-Right on Desktop, Left Middle on Mobile) -->
+    <figure class="home-minimal__media protected-media">
+      <video
+        class="home-minimal__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/images/home-video-poster.webp"
+        width="680"
+        height="432"
+        disablepictureinpicture
+        disableRemotePlayback
+        controlslist="nodownload nofullscreen noremoteplayback"
+        data-i18n-aria-pt="Prévia em vídeo de direção criativa — ABIOYÊ"
+        data-i18n-aria-en="Creative direction video preview — ABIOYÊ"
+        aria-label="Prévia em vídeo de direção criativa — ABIOYÊ"
+      >
+        <source src="/videos/home-001.mp4" type="video/mp4" />
+      </video>
+    </figure>
 
     <!-- Bottom-Left Navigation (Figma 606:925..927) -->
     <nav class="home-minimal__nav" aria-label="Navegação principal">

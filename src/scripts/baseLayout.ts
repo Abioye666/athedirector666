@@ -97,7 +97,7 @@
     if (
       target instanceof Element &&
       target.closest(
-        'img, svg, figure, picture, .protected-media, .mina-gallery, .mina-lightbox'
+        'img, video, svg, figure, picture, .protected-media, .mina-gallery, .mina-lightbox'
       )
     ) {
       event.preventDefault();
@@ -152,7 +152,23 @@
     document.documentElement.classList.remove('is-capture-blocked');
   });
 
-  // 5. Safe Navigation Whitelist & Same-Origin Hover Prefetch
+  // 5. Ambient Video Autoplay Respecting Reduced Motion
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((video) => {
+    video.muted = true;
+    if (reducedMotion.matches) {
+      video.pause();
+    } else {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Ignore browser autoplay restrictions if any
+        });
+      }
+    }
+  });
+
+  // 6. Safe Navigation Whitelist & Same-Origin Hover Prefetch
   const prefetchedPaths = new Set<string>([window.location.pathname]);
 
   const isSafeHref = (anchor: HTMLAnchorElement): boolean => {

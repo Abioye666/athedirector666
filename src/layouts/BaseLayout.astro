@@ -12,6 +12,7 @@ interface Props {
   preloadNohemiRegular?: boolean;
   themeColor?: string;
   showTopBioLink?: boolean;
+  langSwitchPosition?: 'top-right' | 'bottom-right';
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   preloadNohemiRegular = false,
   themeColor = '#ffffff',
   showTopBioLink = true,
+  langSwitchPosition = 'top-right',
 } = Astro.props;
 
 const canonicalPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -139,9 +141,12 @@ const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site).href : unde
       )
     }
 
-    <!-- Top-Right Bilingual Switcher (PT / EN) -->
+    <!-- Bilingual Switcher (PT / EN) -->
     <div
-      class="lang-switch"
+      class:list={[
+        'lang-switch',
+        langSwitchPosition === 'bottom-right' && 'lang-switch--bottom-right',
+      ]}
       role="group"
       aria-label="Language selector / Seletor de idioma"
     >
