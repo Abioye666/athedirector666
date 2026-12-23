@@ -143,10 +143,10 @@ export const SITE_TRANSLATIONS = {
       line3: 'Marcadas pelo Ouro',
       paragraphs: [
         [
-          'Mina, de Costas Marcadas pelo Ouro foi uma idealização editorial para complementar toda a cultura por trás da ATHEDIRECTOR, ESTÚDIO DE CRIAÇÃO, PESQUISA & CULTURA, que carrega o ouro como principal elemento de sua marca. Conceituado em cima de Costa da Mina (África Ocidental), tem como objetivo traduzir em imagens toda a força cultural que essa simbologia pertence ao estúdio. Onde povos africanos foram escravizados e explorados nos séculos IX E X.',
+          'Mina, de costas marcadas pelo ouro foi uma idealização editorial para complementar toda a cultura por trás da athedirector, estúdio de criação, pesquisa & cultura, que carrega o ouro como principal elemento de sua marca. conceituado em cima de costa da mina (áfrica ocidental), tem como objetivo traduzir em imagens toda a força cultural que essa simbologia pertence ao estúdio. onde povos africanos foram escravizados e explorados nos séculos ix e x.',
         ],
         [
-          'O termo "mina" era largamente usado como denominação genérica para designar a etnia dos escravos africanos ou descendentes no continente americano que vinham da região. As diversas etnias africanas (nagô, jeje, hauça), traficadas a partir da Costa da Mina para a Bahia promoveram o maior ciclo de revoltas escravas no Brasil colonial. O cabo de Palmas, marco inicial da região, foi utilizado como limite de apresamento legal, após os tratados de limitação do tráfico negreiro no século XIX [ver Abolição gradual do tráfico de escravos]. Com a extinção do tráfico humano',
+          'O termo "mina" era largamente usado como denominação genérica para designar a etnia dos escravos africanos ou descendentes no continente americano que vinham da região. as diversas etnias africanas (nagô, jeje, hauça), traficadas a partir da costa da mina para a bahia promoveram o maior ciclo de revoltas escravas no brasil colonial. o cabo de palmas, marco inicial da região, foi utilizado como limite de apresamento legal, após os tratados de limitação do tráfico negreiro no século xix [ver abolição gradual do tráfico de escravos]. com a extinção do tráfico humano',
         ],
       ] as readonly (readonly string[])[],
     },
@@ -195,10 +195,10 @@ export const SITE_TRANSLATIONS = {
       line3: 'the Back by Gold',
       paragraphs: [
         [
-          'Mina, Marked on the Back by Gold was an editorial conception created to complement the entire culture behind ATHEDIRECTOR, CREATIVE, RESEARCH & CULTURE STUDIO, which carries gold as the core element of its brand. Conceptualized upon the Mina Coast (West Africa), its goal is to translate into images the full cultural power that this symbolism holds for the studio—where African peoples were enslaved and exploited in the 9th and 10th centuries.',
+          'Mina, marked on the back by gold was an editorial conception created to complement the entire culture behind athedirector, creative, research & culture studio, which carries gold as the core element of its brand. conceptualized upon the mina coast (west africa), its goal is to translate into images the full cultural power that this symbolism holds for the studio—where african peoples were enslaved and exploited in the 9th and 10th centuries.',
         ],
         [
-          'The term "mina" was widely used as a generic designation to identify the ethnicity of enslaved Africans or their descendants in the Americas who came from that region. The diverse African ethnic groups (Nagô, Jeje, Hausa), trafficked from the Mina Coast to Bahia, led the largest cycle of slave revolts in colonial Brazil. Cape Palmas, the initial landmark of the region, was used as the legal boundary for capture following the 19th-century treaties restricting the slave trade [see Gradual abolition of the slave trade]. With the abolition of human trafficking',
+          'The term "mina" was widely used as a generic designation to identify the ethnicity of enslaved africans or their descendants in the americas who came from that region. the diverse african ethnic groups (nagô, jeje, hausa), trafficked from the mina coast to bahia, led the largest cycle of slave revolts in colonial brazil. cape palmas, the initial landmark of the region, was used as the legal boundary for capture following the 19th-century treaties restricting the slave trade [see gradual abolition of the slave trade]. with the abolition of human trafficking',
         ],
       ] as readonly (readonly string[])[],
     },
