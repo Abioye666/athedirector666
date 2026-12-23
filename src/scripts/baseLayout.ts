@@ -152,20 +152,45 @@
     document.documentElement.classList.remove('is-capture-blocked');
   });
 
-  // 5. Ambient Video Autoplay Respecting Reduced Motion
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // 5. Ambient Video Autoplay & Continuous Loop
   document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((video) => {
     video.muted = true;
-    if (reducedMotion.matches) {
-      video.pause();
-    } else {
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    const ensurePlay = () => {
+      if (!video.paused) return;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // Ignore browser autoplay restrictions if any
+          // Retry once on first user interaction if browser deferred autoplay
+          const resumeOnInteract = () => {
+            video.muted = true;
+            video.play().catch(() => {});
+          };
+          window.addEventListener('pointerdown', resumeOnInteract, { once: true, passive: true });
+          window.addEventListener('keydown', resumeOnInteract, { once: true, passive: true });
         });
       }
+    };
+
+    if (video.readyState >= 2) {
+      ensurePlay();
+    } else {
+      video.addEventListener('loadeddata', ensurePlay, { once: true });
+      video.addEventListener('canplay', ensurePlay, { once: true });
+      ensurePlay();
     }
+
+    video.addEventListener('ended', () => {
+      video.currentTime = 0;
+      ensurePlay();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) ensurePlay();
+    });
   });
 
   // 6. Safe Navigation Whitelist & Same-Origin Hover Prefetch
