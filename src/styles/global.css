@@ -19,25 +19,19 @@
 }
 
 @font-face {
-  font-family: 'Archivo Black';
-  src: url('/fonts/Archivo-Black-latin-ext.woff2') format('woff2');
+  font-family: 'Nohemi';
+  src: url('/fonts/Nohemi-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
-    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
-    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Archivo Black';
-  src: url('/fonts/Archivo-Black-latin.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Nohemi';
+  src: url('/fonts/Nohemi-SemiBold.woff2') format('woff2');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ============================================================================================
@@ -46,7 +40,7 @@
 
 :root {
   --font-sans: 'GT Walsheim', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-display: 'Archivo Black', Impact, 'Arial Black', sans-serif;
+  --font-display: 'Nohemi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --bg-surface: #ffffff;
   --text-pure: #000000;
   --text-editorial: #1e1e1e;
@@ -254,7 +248,7 @@ html.is-capture-blocked .mina-lightbox {
 }
 
 .home-minimal__brand {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--editorial-font-size);
   line-height: 1.15;
@@ -264,7 +258,7 @@ html.is-capture-blocked .mina-lightbox {
 
 .home-minimal__tagline {
   width: min(12.625rem, calc(100vw - (var(--edge-offset) * 2) - 4.75rem));
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: var(--editorial-font-size);
   line-height: 1.18;
@@ -457,18 +451,18 @@ html.is-capture-blocked .mina-lightbox {
 
 .mina-headline {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   color: var(--text-editorial);
   opacity: 0.77;
   letter-spacing: -0.04em;
   line-height: 1.15;
   text-align: justify;
-  font-size: clamp(1.05rem, 6.85cqi, 7.6rem);
+  font-size: clamp(1.15rem, 8.2cqi, 9rem);
   word-break: break-word;
 }
 
 html[data-lang='en'] .mina-headline {
-  font-size: clamp(1rem, 6.2cqi, 6.9rem);
+  font-size: clamp(1.05rem, 7.5cqi, 8.2rem);
 }
 
 .mina-headline__line {

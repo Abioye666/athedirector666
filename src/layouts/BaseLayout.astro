@@ -9,6 +9,7 @@ interface Props {
   preloadImageSrcSet?: string;
   preloadImageSizes?: string;
   preloadDisplayFont?: boolean;
+  preloadNohemiRegular?: boolean;
   themeColor?: string;
   showTopBioLink?: boolean;
 }
@@ -20,6 +21,7 @@ const {
   preloadImageSrcSet,
   preloadImageSizes,
   preloadDisplayFont = false,
+  preloadNohemiRegular = false,
   themeColor = '#ffffff',
   showTopBioLink = true,
 } = Astro.props;
@@ -68,10 +70,21 @@ const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site).href : unde
       crossorigin
     />
     {
+      preloadNohemiRegular && (
+        <link
+          rel="preload"
+          href="/fonts/Nohemi-Regular.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      )
+    }
+    {
       preloadDisplayFont && (
         <link
           rel="preload"
-          href="/fonts/Archivo-Black-latin.woff2"
+          href="/fonts/Nohemi-SemiBold.woff2"
           as="font"
           type="font/woff2"
           crossorigin
