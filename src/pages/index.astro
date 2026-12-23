@@ -9,9 +9,10 @@ import { HERO_IMAGE, INSTAGRAM_URL, SITE_TRANSLATIONS } from '../data/siteConten
   preloadImage={HERO_IMAGE.src}
   preloadImageSrcSet={HERO_IMAGE.srcSet}
   preloadImageSizes="100vw"
-  themeColor="#14284b"
-  variant="dark"
+  themeColor="#ffffff"
+  variant="light"
   showTopBioLink={false}
+  langSwitchPosition="bottom-right"
 >
   <main class="home-hero protected-media">
     <img
@@ -20,30 +21,39 @@ import { HERO_IMAGE, INSTAGRAM_URL, SITE_TRANSLATIONS } from '../data/siteConten
       sizes="100vw"
       width={HERO_IMAGE.width}
       height={HERO_IMAGE.height}
-      alt="Pintura a óleo de Abioyê visto de costas sobre fundo azul"
-      data-i18n-alt-pt="Pintura a óleo de Abioyê visto de costas sobre fundo azul"
-      data-i18n-alt-en="Oil painting of Abioyê seen from behind against a blue background"
+      alt="Formas orgânicas pretas granuladas sobre fundo branco — Abioyê, the director"
+      data-i18n-alt-pt="Formas orgânicas pretas granuladas sobre fundo branco — Abioyê, the director"
+      data-i18n-alt-en="Grainy black organic shapes on white background — Abioyê, the director"
       class="home-hero__bg"
       fetchpriority="high"
       decoding="async"
       draggable="false"
     />
 
-    <!-- Top-Left Bio (#121:155) with Typewriter & Interactive Zoom Phrases -->
-    <p
-      id="typewriter-bio"
-      class="home-hero__bio"
-      data-i18n-aria-pt={SITE_TRANSLATIONS.pt.topBio.full}
-      data-i18n-aria-en={SITE_TRANSLATIONS.en.topBio.full}
-      aria-label={SITE_TRANSLATIONS.pt.topBio.full}
-    >{SITE_TRANSLATIONS.pt.topBio.prefix}{SITE_TRANSLATIONS.pt.topBio.phrases.map((phrase, index) => (<><span class="zoom-word">{phrase}</span>{SITE_TRANSLATIONS.pt.topBio.suffixes[index]}</>))}</p>
-
-    <!-- Bottom-Left Navigation (#131:19..21 — Capital "C" in "Creative direction") -->
-    <nav class="home-hero__nav" aria-label="Navegação principal">
+    <!-- Top-Right Mirrored Staggered Navigation (Figma 603:16..18) -->
+    <nav class="home-hero__nav home-hero__nav--top-right" aria-label="Navegação superior">
       <a href="/creative-direction" class="home-hero__link">
         Creative direction
       </a>
-      <a href="/about" class="home-hero__link">
+      <a href="/about" class="home-hero__link home-hero__link--indent-left">
+        About
+      </a>
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="home-hero__link"
+      >
+        Instagram
+      </a>
+    </nav>
+
+    <!-- Bottom-Left Staggered Navigation (Figma 603:13..15) -->
+    <nav class="home-hero__nav home-hero__nav--bottom-left" aria-label="Navegação principal">
+      <a href="/creative-direction" class="home-hero__link">
+        Creative direction
+      </a>
+      <a href="/about" class="home-hero__link home-hero__link--indent-right">
         About
       </a>
       <a
@@ -56,75 +66,4 @@ import { HERO_IMAGE, INSTAGRAM_URL, SITE_TRANSLATIONS } from '../data/siteConten
       </a>
     </nav>
   </main>
-
-  <script>
-    import { SITE_TRANSLATIONS } from '../data/siteContent';
-
-    (() => {
-      const bioEl = document.getElementById('typewriter-bio');
-      if (!bioEl) return;
-
-      let timerId: number | undefined;
-
-      const getLang = (): 'pt' | 'en' =>
-        document.documentElement.dataset.lang === 'en' ? 'en' : 'pt';
-
-      const renderFinal = (lang: 'pt' | 'en') => {
-        const bio = SITE_TRANSLATIONS[lang].topBio;
-        bioEl.textContent = '';
-        bioEl.appendChild(document.createTextNode(bio.prefix));
-        bio.phrases.forEach((phrase, idx) => {
-          const span = document.createElement('span');
-          span.className = 'zoom-word';
-          span.textContent = phrase;
-          bioEl.appendChild(span);
-          bioEl.appendChild(document.createTextNode(bio.suffixes[idx] ?? ''));
-        });
-        bioEl.classList.add('is-typing-ready');
-      };
-
-      const startTypewriter = (lang: 'pt' | 'en') => {
-        window.clearTimeout(timerId);
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          renderFinal(lang);
-          return;
-        }
-
-        const full = SITE_TRANSLATIONS[lang].topBio.full;
-        const stops: number[] = [];
-        let cursor = 0;
-        while (cursor < full.length) {
-          if (full.slice(cursor, cursor + 17) === '                 ') {
-            cursor += 17;
-          } else {
-            cursor += 1;
-          }
-          stops.push(cursor);
-        }
-
-        let step = 0;
-        bioEl.textContent = '';
-        bioEl.classList.add('is-typing-ready');
-
-        const tick = () => {
-          if (step >= stops.length) {
-            renderFinal(lang);
-            return;
-          }
-          bioEl.textContent = full.slice(0, stops[step]);
-          step += 1;
-          timerId = window.setTimeout(tick, 32);
-        };
-
-        timerId = window.setTimeout(tick, 32);
-      };
-
-      startTypewriter(getLang());
-
-      window.addEventListener('site-lang-change', () => {
-        window.clearTimeout(timerId);
-        renderFinal(getLang());
-      });
-    })();
-  </script>
 </BaseLayout>

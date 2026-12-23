@@ -2,11 +2,11 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/athedirector/';
 export const INSTAGRAM_URL = 'https://www.instagram.com/athedirector/';
 
 export const HERO_IMAGE = {
-  src: '/images/hero-costas.webp',
-  src1100: '/images/hero-costas-1100.webp',
-  srcSet: '/images/hero-costas-1100.webp 1100w, /images/hero-costas.webp 1829w',
-  width: 1829,
-  height: 1020,
+  src: '/images/home-wallpaper.webp',
+  src1100: '/images/home-wallpaper-1100.webp',
+  srcSet: '/images/home-wallpaper-1100.webp 1100w, /images/home-wallpaper.webp 2048w',
+  width: 2048,
+  height: 1152,
 } as const;
 
 export const PROJECT_SLIDE_WIDTH = 2048;

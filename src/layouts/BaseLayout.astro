@@ -12,6 +12,7 @@ interface Props {
   themeColor?: string;
   variant?: 'dark' | 'light';
   showTopBioLink?: boolean;
+  langSwitchPosition?: 'top-right' | 'bottom-right';
 }
 
 const {
@@ -24,6 +25,7 @@ const {
   themeColor = '#ffffff',
   variant = 'light',
   showTopBioLink = true,
+  langSwitchPosition = 'top-right',
 } = Astro.props;
 
 const CANONICAL_ALIASES: Record<string, string> = {
@@ -134,9 +136,9 @@ const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site).href : unde
       )
     }
 
-    <!-- Top-Right Bilingual Switcher (PT / EN) -->
+    <!-- Bilingual Switcher (PT / EN) -->
     <div
-      class={`lang-switch lang-switch--${variant}`}
+      class={`lang-switch lang-switch--${variant}${langSwitchPosition === 'bottom-right' ? ' lang-switch--bottom-right' : ''}`}
       role="group"
       aria-label="Language selector / Seletor de idioma"
     >
