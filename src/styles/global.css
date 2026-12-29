@@ -412,7 +412,7 @@ html.is-capture-blocked .mina-lightbox {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 1.5625rem;
   text-align: left;
 }
 
@@ -441,6 +441,7 @@ html.is-capture-blocked .mina-lightbox {
 }
 
 .cd-project-disclosure {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -461,37 +462,44 @@ html.is-capture-blocked .mina-lightbox {
 }
 
 .cd-project-status {
-  display: grid;
-  grid-template-rows: 0fr;
+  position: absolute;
+  top: 100%;
+  left: 0;
   width: 100%;
   opacity: 0;
-  transform: translateY(-6px);
+  visibility: hidden;
+  transform: translateY(-10px);
   pointer-events: none;
   transition:
-    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.55s;
 }
 
 .cd-project-disclosure.is-open .cd-project-status {
-  grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
   transform: translateY(0);
   pointer-events: auto;
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
 }
 
 .cd-project-status__inner {
-  overflow: hidden;
+  overflow: visible;
 }
 
 .cd-project-status__text {
   display: block;
-  padding-top: 4px;
+  padding-top: 0.625rem;
   font-family: var(--font-primary);
   font-weight: 400;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.148;
   letter-spacing: 0;
+  text-transform: uppercase;
   text-align: left;
   color: var(--text-editorial);
   opacity: 0.77;
@@ -1127,7 +1135,7 @@ body.is-lightbox-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.cd-project-status),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

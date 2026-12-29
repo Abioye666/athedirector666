@@ -154,7 +154,7 @@ export const SITE_TRANSLATIONS = {
       projectMina: 'Mina, de Costas Marcadas pelo Ouro - 2026',
       projectPrata: 'Sorrisos de Prata - 2026',
       projectDelirium: 'Delirium - 2027',
-      projectDeliriumStatus: 'Em andamento',
+      projectDeliriumStatus: 'EM ANDAMENTO',
     },
     mina: {
       headlineRows: [
@@ -223,7 +223,7 @@ export const SITE_TRANSLATIONS = {
       projectMina: 'Mina, Marked on the Back by Gold - 2026',
       projectPrata: 'Silver Smiles - 2026',
       projectDelirium: 'Delirium - 2027',
-      projectDeliriumStatus: 'In progress',
+      projectDeliriumStatus: 'IN PROGRESS',
     },
     mina: {
       headlineRows: [
