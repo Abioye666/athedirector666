@@ -26,6 +26,8 @@ interface Props {
   sectionsEn?: readonly EditorialSection[];
   creditsPt?: readonly string[];
   creditsEn?: readonly string[];
+  galleryPosition?: 'below-copy' | 'above-copy';
+  compactEditorial?: boolean;
   galleryLabelPt: string;
   galleryLabelEn: string;
   artworkLabelPt: string;
@@ -51,6 +53,8 @@ const {
   sectionsEn,
   creditsPt,
   creditsEn,
+  galleryPosition = 'below-copy',
+  compactEditorial = false,
   galleryLabelPt,
   galleryLabelEn,
   artworkLabelPt,
@@ -62,8 +66,9 @@ const ARROW_PREV_PATH =
 const ARROW_NEXT_PATH =
   'M29.0002 13.2755L29.0002 15.66L0 28.8712L-1.26764e-07 25.9712L25.3913 14.4355L-1.13242e-06 2.96434L-1.26201e-06 -0.000128681L29.0002 13.2755Z';
 
-const INLINE_IMAGE_SIZES =
-  '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(79vw, 1142px)';
+const INLINE_IMAGE_SIZES = compactEditorial
+  ? '(max-width: 767px) calc(100vw - 40px), 646px'
+  : '(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(79vw, 1142px)';
 
 const resolvedRowsPt = headlineRowsPt ?? [line1Pt];
 const resolvedRowsEn = headlineRowsEn ?? [line1En];
@@ -73,7 +78,14 @@ const isEditorialCase = Boolean(sectionsPt && sectionsPt.length > 0);
 ---
 
 <main class="mina-page" data-editorial-gallery>
-  <article class:list={['mina-container', isEditorialCase && 'mina-container--editorial']}>
+  <article
+    class:list={[
+      'mina-container',
+      isEditorialCase && 'mina-container--editorial',
+      compactEditorial && 'mina-container--compact',
+      galleryPosition === 'above-copy' && 'mina-container--gallery-first',
+    ]}
+  >
     <h1
       class:list={['mina-headline', headlineUppercase && 'mina-headline--uppercase']}
       data-i18n-aria-pt={headlineAriaPt}
