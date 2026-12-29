@@ -440,6 +440,63 @@ html.is-capture-blocked .mina-lightbox {
   outline-offset: 6px;
 }
 
+.cd-project-disclosure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.cd-project-toggle {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.cd-project-toggle::before {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.cd-project-status {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cd-project-disclosure.is-open .cd-project-status {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.cd-project-status__inner {
+  overflow: hidden;
+}
+
+.cd-project-status__text {
+  display: block;
+  padding-top: 4px;
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.148;
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--text-editorial);
+  opacity: 0.77;
+}
+
 /* ============================================================================================
    6. EDITORIAL PROJECT PAGES (MINA 637:947 & SORRISOS DE PRATA 563:10)
    ============================================================================================ */
@@ -594,8 +651,20 @@ html[data-lang='en'] .mina-headline {
   letter-spacing: 0;
 }
 
+.mina-container--compact .mina-headline--narrow {
+  width: min(13.875rem, 100%);
+}
+
 html[data-lang='en'] .mina-container--compact .mina-headline--uppercase {
   font-size: clamp(1.2rem, 1rem + 0.65vw, 1.5rem);
+}
+
+.mina-sections--narrow {
+  width: min(33.3125rem, 100%);
+}
+
+.mina-section__body--prose {
+  gap: clamp(1.25rem, 2.2vw, 2rem);
 }
 
 .mina-container--compact .mina-arrow {
@@ -609,34 +678,6 @@ html[data-lang='en'] .mina-container--compact .mina-headline--uppercase {
 
 .mina-container--compact .mina-arrow--next {
   left: calc(100% + clamp(12px, 1.5vw, 22px));
-}
-
-/* Editorial Copy Stack (Sorrisos de Prata) */
-.mina-copy-grid {
-  margin-top: clamp(2rem, 5.5cqi, 4rem);
-  display: grid;
-  grid-template-columns: 1fr;
-}
-
-.mina-copy-stack {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.1rem, 2.4cqi, 1.85rem);
-}
-
-.mina-copy-col {
-  font-family: var(--font-primary);
-  font-weight: 400;
-  font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
-  line-height: 1.38;
-  letter-spacing: 0;
-  text-align: left;
-  color: var(--text-editorial);
-  opacity: 0.77;
-}
-
-.mina-copy-line {
-  display: block;
 }
 
 /* Gallery — Desktop Carousel with Arrows */
@@ -977,8 +1018,7 @@ body.is-lightbox-open {
 }
 
 @media (min-width: 640px) {
-  .mina-section__paragraph,
-  .mina-copy-col {
+  .mina-section__paragraph {
     text-align: justify;
   }
 }
@@ -995,7 +1035,7 @@ body.is-lightbox-open {
     padding-block: 5px;
   }
 
-  .cd-project-link {
+  .cd-project-link:not(.cd-project-toggle) {
     padding-block: 8px;
     margin-block: -8px;
   }
@@ -1020,15 +1060,6 @@ body.is-lightbox-open {
 
   .mina-credits__item {
     line-height: 1.2;
-  }
-
-  .mina-copy-grid {
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(16px, 1.8348cqi, 28px);
-  }
-
-  .mina-copy-col {
-    line-height: 1.22;
   }
 }
 

@@ -10,22 +10,29 @@ const firstSlide = PRATA_SLIDES[0];
 
 <BaseLayout
   title="Athedirector"
-  description='Sorrisos de Prata — CAP. 01 · PRÉ PRODUÇÃO · B&W STUDY. Inspirado na tensão de "Jóias do Bairro" (Leall ft. Borges), por Abioyê, the director.'
+  description='Sorrisos de Prata — CAP. 01 · PRÉ PRODUÇÃO · B&W STUDY. Inspirado na tensão de "Jóias do Bairro" (Leall ft. Borges), por Abioyê (Athedirector).'
   preloadImage={firstSlide.src}
   preloadImageSrcSet={getSlideSrcSet(firstSlide.src)}
-  preloadImageSizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(76vw, 1090px)"
+  preloadImageSizes="(max-width: 767px) calc(100vw - 40px), 646px"
   themeColor="#ffffff"
 >
   <EditorialProjectGallery
     slides={PRATA_SLIDES}
     headlineAriaPt="CAP. 01 · PRÉ PRODUÇÃO · B&W STUDY"
     headlineAriaEn="CH. 01 · PRE PRODUCTION · B&W STUDY"
-    line1Pt={ptPrata.line1}
-    line1En={enPrata.line1}
-    line2Pt={ptPrata.line2}
-    line2En={enPrata.line2}
-    paragraphsPt={ptPrata.paragraphs}
-    paragraphsEn={enPrata.paragraphs}
+    headlineRowsPt={ptPrata.headlineRows}
+    headlineRowsEn={enPrata.headlineRows}
+    headlineLastPt={ptPrata.headlineLast}
+    headlineLastEn={enPrata.headlineLast}
+    headlineUppercase={true}
+    headlineNarrow={true}
+    sectionsPt={ptPrata.sections}
+    sectionsEn={enPrata.sections}
+    narrowCopy={true}
+    creditsPt={ptPrata.credits}
+    creditsEn={enPrata.credits}
+    galleryPosition="above-copy"
+    compactEditorial={true}
     galleryLabelPt="Galeria Sorrisos de Prata (7 imagens)"
     galleryLabelEn="Silver Smiles gallery (7 images)"
     artworkLabelPt="Obra visual: Sorrisos de Prata. Clique para ampliar em tela cheia ou arraste para o lado para ver as 7 imagens."

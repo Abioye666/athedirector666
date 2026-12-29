@@ -8,11 +8,11 @@ const enCD = SITE_TRANSLATIONS.en.creativeDirection;
 
 <BaseLayout
   title="Athedirector"
-  description="Direção criativa e projetos autorais por Abioyê, the director — Mina, de Costas Marcadas pelo Ouro (2026) e Sorrisos de Prata (2026)."
+  description="Direção criativa e projetos autorais por Abioyê (Athedirector) — Mina, de Costas Marcadas pelo Ouro (2026), Sorrisos de Prata (2026) e Delirium (2027)."
   themeColor="#ffffff"
 >
   <main class="about-minimal">
-    <!-- Nodes #531:12 & #563:27: Centered Project Links -> Navigates to /mina and /sorrisos-de-prata -->
+    <!-- Nodes #531:12, #563:27, #640:1036 & #640:1037: Centered Project List -->
     <section
       class="about-minimal__center-wrap"
       data-i18n-aria-pt="Projetos de Direção Criativa"
@@ -43,6 +43,36 @@ const enCD = SITE_TRANSLATIONS.en.creativeDirection;
         >
           {ptCD.projectPrata}
         </a>
+
+        <div class="cd-project-disclosure" data-project-disclosure>
+          <button
+            type="button"
+            class="cd-project-link cd-project-toggle"
+            data-project-toggle
+            aria-expanded="false"
+            aria-controls="delirium-status"
+            data-i18n-pt={ptCD.projectDelirium}
+            data-i18n-en={enCD.projectDelirium}
+          >
+            {ptCD.projectDelirium}
+          </button>
+          <div
+            id="delirium-status"
+            class="cd-project-status"
+            data-project-status
+            aria-hidden="true"
+          >
+            <div class="cd-project-status__inner">
+              <span
+                class="cd-project-status__text"
+                data-i18n-pt={ptCD.projectDeliriumStatus}
+                data-i18n-en={enCD.projectDeliriumStatus}
+              >
+                {ptCD.projectDeliriumStatus}
+              </span>
+            </div>
+          </div>
+        </div>
       </nav>
     </section>
   </main>

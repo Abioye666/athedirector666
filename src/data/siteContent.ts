@@ -16,10 +16,26 @@ export interface EditorialSlide {
 }
 
 export interface EditorialSection {
-  heading: string;
+  heading?: string;
   paragraphs: readonly string[];
   tight?: boolean;
 }
+
+export const SHARED_PROJECT_CREDITS_PT: readonly string[] = [
+  'Tipo: Projeto autoral · Direção de arte & narrativa visual',
+  'Ano: 2026',
+  'Para: Athedirector (construção de universo próprio)',
+  'Papel: Execução solo ponta a ponta: pesquisa, conceito, direção criativa, direção de arte, fotografia e pós-produção',
+  'Técnica: Produção híbrida fotografia real integrada a inteligência artificial',
+];
+
+export const SHARED_PROJECT_CREDITS_EN: readonly string[] = [
+  'Type: Authorial project · Art direction & visual storytelling',
+  'Year: 2026',
+  'For: Athedirector (brand universe building)',
+  'Role: End-to-end solo execution: research, concept, creative direction, art direction, photography, and post-production',
+  'Technique: Hybrid production, real photography integrated with artificial intelligence',
+];
 
 export const MINA_SLIDES: readonly EditorialSlide[] = [
   {
@@ -137,6 +153,8 @@ export const SITE_TRANSLATIONS = {
     creativeDirection: {
       projectMina: 'Mina, de Costas Marcadas pelo Ouro - 2026',
       projectPrata: 'Sorrisos de Prata - 2026',
+      projectDelirium: 'Delirium - 2027',
+      projectDeliriumStatus: 'Em andamento',
     },
     mina: {
       headlineRows: [
@@ -161,29 +179,24 @@ export const SITE_TRANSLATIONS = {
           ],
         },
       ] as readonly EditorialSection[],
-      credits: [
-        'Tipo: Projeto autoral · Direção de arte & narrativa visual',
-        'Ano: 2026',
-        'Para: Athedirector (construção de universo próprio)',
-        'Papel: Execução solo ponta a ponta: pesquisa, conceito, direção criativa, direção de arte, fotografia e pós-produção',
-        'Técnica: Produção híbrida fotografia real integrada a inteligência artificial',
-      ] as readonly string[],
+      credits: SHARED_PROJECT_CREDITS_PT,
     },
     prata: {
-      line1: ['CAP.', '01', '·', 'PRÉ'] as readonly string[],
-      line2: 'PRODUÇÃO · B&W STUDY',
-      paragraphs: [
-        [
-          'O metal que inventou a fotografia saiu da placa e ocupou o corpo.',
-          'A rua raramente espera um museu decidir o que tem valor. Inspirado na tensão de "Jóias do Bairro" (Leall ft. Borges), este primeiro capítulo trata o preto e branco não como nostalgia estética, mas como arquivo: luz gravada sobre quem, durante décadas, quase não era escolhido para ficar no quadro',
-        ],
-        [
-          'Antes de qualquer rosto, existe o atrito entre luz e metal. A fotografia nasceu assim: sais de prata reagindo ao mínimo clarão para impedir que um instante sumisse. Aqui, a emulsão troca o papel pelo esmalte do dente. Não é enfeite é o primeiro registro de presença.',
-        ],
-        [
-          'Todo retrato começa no escuro. É no banho químico no atrito bruto entre ausência e clarão que uma imagem deixa de ser intenção e ganha contorno. Fora da vitrine oficial, o bairro opera na mesma lógica: molda vocabulário, postura e desejo na sombra, muito antes de o mercado notar.',
-        ],
+      headlineRows: [
+        ['CAP.', '01', '·', 'PRÉ'],
+        ['PRODUÇÃO', '·', 'B&W'],
       ] as readonly (readonly string[])[],
+      headlineLast: 'STUDY',
+      sections: [
+        {
+          paragraphs: [
+            'O metal que inventou a fotografia saiu da placa e ocupou o corpo. A rua raramente espera um museu decidir o que tem valor. Inspirado na tensão de "Jóias do Bairro" (Leall ft. Borges), este primeiro capítulo trata o preto e branco não como nostalgia estética, mas como arquivo: luz gravada sobre quem, durante décadas, quase não era escolhido para ficar no quadro',
+            'Antes de qualquer rosto, existe o atrito entre luz e metal. A fotografia nasceu assim: sais de prata reagindo ao mínimo clarão para impedir que um instante sumisse. Aqui, a emulsão troca o papel pelo esmalte do dente. Não é enfeite é o primeiro registro de presença.',
+            'Todo retrato começa no escuro. É no banho químico no atrito bruto entre ausência e clarão que uma imagem deixa de ser intenção e ganha contorno. Fora da vitrine oficial, o bairro opera na mesma lógica: molda vocabulário, postura e desejo na sombra, muito antes de o mercado notar.',
+          ],
+        },
+      ] as readonly EditorialSection[],
+      credits: SHARED_PROJECT_CREDITS_PT,
     },
   },
   en: {
@@ -209,6 +222,8 @@ export const SITE_TRANSLATIONS = {
     creativeDirection: {
       projectMina: 'Mina, Marked on the Back by Gold - 2026',
       projectPrata: 'Silver Smiles - 2026',
+      projectDelirium: 'Delirium - 2027',
+      projectDeliriumStatus: 'In progress',
     },
     mina: {
       headlineRows: [
@@ -233,29 +248,24 @@ export const SITE_TRANSLATIONS = {
           ],
         },
       ] as readonly EditorialSection[],
-      credits: [
-        'Type: Authorial project · Art direction & visual storytelling',
-        'Year: 2026',
-        'For: Athedirector (brand universe building)',
-        'Role: End-to-end solo execution: research, concept, creative direction, art direction, photography, and post-production',
-        'Technique: Hybrid production, real photography integrated with artificial intelligence',
-      ] as readonly string[],
+      credits: SHARED_PROJECT_CREDITS_EN,
     },
     prata: {
-      line1: ['CH.', '01', '·', 'PRE'] as readonly string[],
-      line2: 'PRODUCTION · B&W STUDY',
-      paragraphs: [
-        [
-          'The metal that invented photography left the plate and occupied the body.',
-          'The street rarely waits for a museum to decide what holds value. Inspired by the tension of "Jóias do Bairro" (Leall ft. Borges), this first chapter treats black and white not as aesthetic nostalgia, but as an archive: light etched onto those who, for decades, were rarely chosen to remain in the frame',
-        ],
-        [
-          'Before any face, there is friction between light and metal. Photography was born this way: silver salts reacting to the faintest flash to keep a moment from vanishing. Here, the emulsion trades paper for tooth enamel. It is not ornament—it is the first record of presence.',
-        ],
-        [
-          'Every portrait begins in the dark. It is in the chemical bath, in the raw friction between absence and flash, that an image stops being intention and gains contour. Outside the official showcase, the neighborhood operates by the same logic: shaping vocabulary, posture, and desire in the shadow, long before the market notices.',
-        ],
+      headlineRows: [
+        ['CH.', '01', '·', 'PRE'],
+        ['PRODUCTION', '·', 'B&W'],
       ] as readonly (readonly string[])[],
+      headlineLast: 'STUDY',
+      sections: [
+        {
+          paragraphs: [
+            'The metal that invented photography left the plate and occupied the body. The street rarely waits for a museum to decide what holds value. Inspired by the tension of "Jóias do Bairro" (Leall ft. Borges), this first chapter treats black and white not as aesthetic nostalgia, but as an archive: light etched onto those who, for decades, were rarely chosen to remain in the frame',
+            'Before any face, there is friction between light and metal. Photography was born this way: silver salts reacting to the faintest flash to keep a moment from vanishing. Here, the emulsion trades paper for tooth enamel. It is not ornament, it is the first record of presence.',
+            'Every portrait begins in the dark. It is in the chemical bath, in the raw friction between absence and flash, that an image stops being intention and gains contour. Outside the official showcase, the neighborhood operates by the same logic: shaping vocabulary, posture, and desire in the shadow, long before the market notices.',
+          ],
+        },
+      ] as readonly EditorialSection[],
+      credits: SHARED_PROJECT_CREDITS_EN,
     },
   },
 } as const;

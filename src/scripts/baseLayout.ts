@@ -193,7 +193,22 @@
     });
   });
 
-  // 6. Safe Navigation Whitelist & Same-Origin Hover Prefetch
+  // 6. In-Progress Project Status Disclosure (Creative Direction — Delirium)
+  document
+    .querySelectorAll<HTMLElement>('[data-project-disclosure]')
+    .forEach((container) => {
+      const toggle = container.querySelector<HTMLButtonElement>('[data-project-toggle]');
+      const status = container.querySelector<HTMLElement>('[data-project-status]');
+      if (!toggle || !status) return;
+
+      toggle.addEventListener('click', () => {
+        const isOpen = container.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        status.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      });
+    });
+
+  // 7. Safe Navigation Whitelist & Same-Origin Hover Prefetch
   const prefetchedPaths = new Set<string>([window.location.pathname]);
 
   const isSafeHref = (anchor: HTMLAnchorElement): boolean => {
