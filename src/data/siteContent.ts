@@ -149,7 +149,7 @@ export const SITE_TRANSLATIONS = {
           heading: 'PONTO DE PARTIDA',
           tight: true,
           paragraphs: [
-            'O conceito parte da Costa da Mina, na África Ocidental — região marcada pela extração de ouro e, entre os séculos XV e XIX, por uma das principais rotas do tráfico transatlântico de pessoas escravizadas rumo ao Brasil, especialmente à Bahia. Nas Américas, "mina" virou rótulo genérico para povos diversos — como nagôs, jejes e hauçás — que, além da força de trabalho, trouxeram repertório cultural e lideraram importantes ciclos de resistência e revoltas no Brasil colonial e imperial. Aqui, o ouro deixa de ser enfeite e passa a carregar peso, trabalho e permanência. Mina, de Costas Marcadas pelo Ouro foi uma idealização editorial para complementar toda a cultura por trás da athedirector, estúdio de criação, pesquisa & cultura, que carrega o ouro como principal elemento de sua marca. Conceituado em cima de Costa da Mina (África Ocidental), tem como objetivo traduzir em imagens toda a força cultural que essa simbologia pertence ao estúdio.',
+            'O conceito parte da Costa da Mina, na África Ocidental região marcada pela extração de ouro e, entre os séculos XV e XIX, por uma das principais rotas do tráfico transatlântico de pessoas escravizadas rumo ao Brasil, especialmente à Bahia. Nas Américas, "mina" virou rótulo genérico para povos diversos como nagôs, jejes e hauçás que, além da força de trabalho, trouxeram repertório cultural e lideraram importantes ciclos de resistência e revoltas no Brasil colonial e imperial. Aqui, o ouro deixa de ser enfeite e passa a carregar peso, trabalho e permanência. Mina, de Costas Marcadas pelo Ouro foi uma idealização editorial para complementar toda a cultura por trás da athedirector, estúdio de criação, pesquisa & cultura, que carrega o ouro como principal elemento de sua marca. Conceituado em cima de Costa da Mina (África Ocidental), tem como objetivo traduzir em imagens toda a força cultural que essa simbologia pertence ao estúdio.',
           ],
         },
         {
@@ -166,7 +166,7 @@ export const SITE_TRANSLATIONS = {
         'Ano: 2026',
         'Para: Athedirector (construção de universo próprio)',
         'Papel: Execução solo ponta a ponta: pesquisa, conceito, direção criativa, direção de arte, fotografia e pós-produção',
-        'Técnica: Produção híbrida — fotografia real integrada a inteligência artificial',
+        'Técnica: Produção híbrida fotografia real integrada a inteligência artificial',
       ] as readonly string[],
     },
     prata: {
@@ -221,7 +221,7 @@ export const SITE_TRANSLATIONS = {
           heading: 'STARTING POINT',
           tight: true,
           paragraphs: [
-            'The concept originates from the Mina Coast in West Africa — a region marked by gold extraction and, between the 15th and 19th centuries, by one of the primary routes of the transatlantic trade of enslaved peoples toward Brazil, especially Bahia. In the Americas, "mina" became a generic label for diverse peoples — including Nagô, Jeje, and Hausa — who, beyond their labor, brought rich cultural heritage and led major cycles of resistance and revolts in colonial and imperial Brazil. Here, gold ceases to be ornament and begins to carry weight, labor, and permanence. Mina, Marked on the Back by Gold was an editorial conception created to complement the entire culture behind athedirector, creative, research & culture studio, which carries gold as the core element of its brand. Conceptualized upon the Mina Coast (West Africa), it aims to translate into images the full cultural power that this symbolism holds for the studio.',
+            'The concept originates from the Mina Coast in West Africa, a region marked by gold extraction and, between the 15th and 19th centuries, by one of the primary routes of the transatlantic trade of enslaved peoples toward Brazil, especially Bahia. In the Americas, "mina" became a generic label for diverse peoples, including Nagô, Jeje, and Hausa, who, beyond their labor, brought rich cultural heritage and led major cycles of resistance and revolts in colonial and imperial Brazil. Here, gold ceases to be ornament and begins to carry weight, labor, and permanence. Mina, Marked on the Back by Gold was an editorial conception created to complement the entire culture behind athedirector, creative, research & culture studio, which carries gold as the core element of its brand. Conceptualized upon the Mina Coast (West Africa), it aims to translate into images the full cultural power that this symbolism holds for the studio.',
           ],
         },
         {
@@ -238,7 +238,7 @@ export const SITE_TRANSLATIONS = {
         'Year: 2026',
         'For: Athedirector (brand universe building)',
         'Role: End-to-end solo execution: research, concept, creative direction, art direction, photography, and post-production',
-        'Technique: Hybrid production — real photography integrated with artificial intelligence',
+        'Technique: Hybrid production, real photography integrated with artificial intelligence',
       ] as readonly string[],
     },
     prata: {
