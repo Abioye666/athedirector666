@@ -9,7 +9,6 @@ const enHome = SITE_TRANSLATIONS.en.home;
 <BaseLayout
   title="Athedirector"
   description="Athedirector — Direção Criativa e histórias visuais."
-  preloadNohemiRegular={true}
   preloadImage="/images/home-video-poster.webp"
   themeColor="#ffffff"
   showTopBioLink={false}
@@ -81,21 +80,38 @@ const enHome = SITE_TRANSLATIONS.en.home;
       </video>
     </figure>
 
-    <!-- Bottom-Left Navigation (Figma 606:925..927) -->
-    <nav class="home-minimal__nav" aria-label="Navegação principal">
-      <a href="/creative-direction" class="home-minimal__link">
-        Creative direction
+    <!-- Bottom-Left Navigation (Figma 606:925..927 — PT-BR default, translates on EN) -->
+    <nav
+      class="home-minimal__nav"
+      data-i18n-aria-pt="Navegação principal"
+      data-i18n-aria-en="Main navigation"
+      aria-label="Navegação principal"
+    >
+      <a
+        href="/creative-direction"
+        class="home-minimal__link"
+        data-i18n-pt={ptHome.navCreativeDirection}
+        data-i18n-en={enHome.navCreativeDirection}
+      >
+        {ptHome.navCreativeDirection}
       </a>
-      <a href="/about" class="home-minimal__link">
-        About
+      <a
+        href="/about"
+        class="home-minimal__link"
+        data-i18n-pt={ptHome.navAbout}
+        data-i18n-en={enHome.navAbout}
+      >
+        {ptHome.navAbout}
       </a>
       <a
         href={INSTAGRAM_URL}
         target="_blank"
         rel="noopener noreferrer"
         class="home-minimal__link"
+        data-i18n-pt={ptHome.navInstagram}
+        data-i18n-en={enHome.navInstagram}
       >
-        Instagram
+        {ptHome.navInstagram}
       </a>
     </nav>
   </main>

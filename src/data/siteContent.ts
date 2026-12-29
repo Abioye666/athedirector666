@@ -116,7 +116,7 @@ export const PRATA_SLIDES: readonly EditorialSlide[] = [
 export const SITE_TRANSLATIONS = {
   pt: {
     topBio: {
-      full: 'Abioyê. Art Direction & Visual Storytelling',
+      full: 'Abioyê. Direção de Arte & Narrativa Visual',
     },
     home: {
       brand: 'ABIOYÊ',
@@ -125,6 +125,9 @@ export const SITE_TRANSLATIONS = {
       line1Right: 'e',
       line2Left: 'histórias',
       line2Right: 'visuais',
+      navCreativeDirection: 'Direção Criativa',
+      navAbout: 'Sobre',
+      navInstagram: 'Instagram',
     },
     about: {
       bio: 'Graduando em Ciências Sociais pela Universidade Federal de Uberlândia (UFU) e em Publicidade e Propaganda pela Universidade de Uberaba (Uniube). Tem forte interesse e foco de pesquisa na área de Antropologia do Consumo, investigando as interseções entre cultura, linguagem e comportamento humano aplicados às dinâmicas de mercado. No âmbito profissional, possui 8 anos de experiência atuando como estrategista de marca e diretor criativo nos mercados B2B e B2C. É fundador e idealizador da athedirector, estúdio de criação, pesquisa & cultura, consultoria independente de marca e estratégia criativa, onde desenvolve projetos de ponta a ponta, da pesquisa multidisciplinar e análise de comportamento.',
@@ -194,6 +197,9 @@ export const SITE_TRANSLATIONS = {
       line1Right: '&',
       line2Left: 'visual',
       line2Right: 'stories',
+      navCreativeDirection: 'Creative Direction',
+      navAbout: 'About',
+      navInstagram: 'Instagram',
     },
     about: {
       bio: 'Undergraduate in Social Sciences at the Federal University of Uberlândia (UFU) and in Advertising and Marketing at the University of Uberaba (Uniube). He has a strong research focus on the Anthropology of Consumption, investigating the intersections between culture, language, and human behavior applied to market dynamics. Professionally, he brings 8 years of experience as a brand strategist and creative director across B2B and B2C markets. He is the founder and creator of athedirector, creative, research & culture studio, an independent brand and creative strategy consultancy where he develops end-to-end projects, from multidisciplinary research to behavioral analysis.',

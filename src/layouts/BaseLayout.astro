@@ -8,8 +8,6 @@ interface Props {
   preloadImage?: string;
   preloadImageSrcSet?: string;
   preloadImageSizes?: string;
-  preloadDisplayFont?: boolean;
-  preloadNohemiRegular?: boolean;
   themeColor?: string;
   showTopBioLink?: boolean;
   langSwitchPosition?: 'top-right' | 'bottom-right';
@@ -21,8 +19,6 @@ const {
   preloadImage,
   preloadImageSrcSet,
   preloadImageSizes,
-  preloadDisplayFont = false,
-  preloadNohemiRegular = false,
   themeColor = '#ffffff',
   showTopBioLink = true,
   langSwitchPosition = 'top-right',
@@ -68,43 +64,21 @@ const canonicalUrl = Astro.site ? new URL(canonicalPath, Astro.site).href : unde
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Preload self-hosted critical fonts (Zero external network requests) -->
+    <!-- Preload self-hosted Nohemi WOFF2 fonts (39 KB total, full PT-BR accents, zero external requests) -->
     <link
       rel="preload"
-      href="/fonts/GT-Walsheim-Regular.otf"
+      href="/fonts/Nohemi-Regular.woff2"
       as="font"
-      type="font/otf"
+      type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/GT-Walsheim-Bold.otf"
+      href="/fonts/Nohemi-SemiBold.woff2"
       as="font"
-      type="font/otf"
+      type="font/woff2"
       crossorigin
     />
-    {
-      preloadNohemiRegular && (
-        <link
-          rel="preload"
-          href="/fonts/Nohemi-Regular.woff2"
-          as="font"
-          type="font/woff2"
-          crossorigin
-        />
-      )
-    }
-    {
-      preloadDisplayFont && (
-        <link
-          rel="preload"
-          href="/fonts/Nohemi-SemiBold.woff2"
-          as="font"
-          type="font/woff2"
-          crossorigin
-        />
-      )
-    }
     {
       preloadImage && (
         <link
