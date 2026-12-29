@@ -10,10 +10,10 @@ const firstSlide = MINA_SLIDES[0];
 
 <BaseLayout
   title="Athedirector"
-  description="Mina, de Costas Marcadas pelo Ouro (2026) — Direção criativa e pesquisa por Abioyê, the director."
+  description="Mina, de Costas Marcadas pelo Ouro (2026) — Projeto autoral de direção de arte e narrativa visual por Abioyê (Athedirector)."
   preloadImage={firstSlide.src}
   preloadImageSrcSet={getSlideSrcSet(firstSlide.src)}
-  preloadImageSizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(76vw, 1090px)"
+  preloadImageSizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 96px), min(79vw, 1142px)"
   preloadDisplayFont={true}
   themeColor="#ffffff"
 >
@@ -21,12 +21,15 @@ const firstSlide = MINA_SLIDES[0];
     slides={MINA_SLIDES}
     headlineAriaPt="Mina, de Costas Marcadas pelo Ouro"
     headlineAriaEn="Mina, Marked on the Back by Gold"
-    line1Pt={ptMina.line1}
-    line1En={enMina.line1}
-    line2Pt={ptMina.line2}
-    line2En={enMina.line2}
-    paragraphsPt={ptMina.paragraphs}
-    paragraphsEn={enMina.paragraphs}
+    headlineRowsPt={ptMina.headlineRows}
+    headlineRowsEn={enMina.headlineRows}
+    headlineLastPt={ptMina.headlineLast}
+    headlineLastEn={enMina.headlineLast}
+    headlineUppercase={true}
+    sectionsPt={ptMina.sections}
+    sectionsEn={enMina.sections}
+    creditsPt={ptMina.credits}
+    creditsEn={enMina.credits}
     galleryLabelPt="Galeria Mina, de Costas Marcadas pelo Ouro (10 imagens)"
     galleryLabelEn="Mina, Marked on the Back by Gold gallery (10 images)"
     artworkLabelPt="Obra visual: Mina, de Costas Marcadas pelo Ouro. Clique para ampliar em tela cheia ou arraste para o lado para ver as 10 imagens."

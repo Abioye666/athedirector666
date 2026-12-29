@@ -15,6 +15,12 @@ export interface EditorialSlide {
   altEn: string;
 }
 
+export interface EditorialSection {
+  heading: string;
+  paragraphs: readonly string[];
+  tight?: boolean;
+}
+
 export const MINA_SLIDES: readonly EditorialSlide[] = [
   {
     src: '/images/mina-editorial-cover.webp',
@@ -130,16 +136,35 @@ export const SITE_TRANSLATIONS = {
       projectPrata: 'Sorrisos de Prata - 2026',
     },
     mina: {
-      line1: ['Mina,', 'de', 'Costas'] as readonly string[],
-      line2: 'Marcadas pelo Ouro',
-      paragraphs: [
-        [
-          'Mina, de costas marcadas pelo ouro foi uma idealização editorial para complementar toda a cultura por trás da athedirector, estúdio de criação, pesquisa & cultura, que carrega o ouro como principal elemento de sua marca. conceituado em cima de costa da mina (áfrica ocidental), tem como objetivo traduzir em imagens toda a força cultural que essa simbologia pertence ao estúdio. onde povos africanos foram escravizados e explorados nos séculos ix e x.',
-        ],
-        [
-          'O termo "mina" era largamente usado como denominação genérica para designar a etnia dos escravos africanos ou descendentes no continente americano que vinham da região. as diversas etnias africanas (nagô, jeje, hauça), traficadas a partir da costa da mina para a bahia promoveram o maior ciclo de revoltas escravas no brasil colonial. o cabo de palmas, marco inicial da região, foi utilizado como limite de apresamento legal, após os tratados de limitação do tráfico negreiro no século xix [ver abolição gradual do tráfico de escravos]. com a extinção do tráfico humano',
-        ],
+      headlineRows: [
+        ['Mina,', 'de', 'Costas'],
+        ['Marcadas', 'pelo'],
       ] as readonly (readonly string[])[],
+      headlineLast: 'Ouro',
+      sections: [
+        {
+          heading: 'PONTO DE PARTIDA',
+          tight: true,
+          paragraphs: [
+            'O conceito parte da Costa da Mina, na África Ocidental — região marcada pela extração de ouro e, entre os séculos XV e XIX, por uma das principais rotas do tráfico transatlântico de pessoas escravizadas rumo ao Brasil, especialmente à Bahia. Nas Américas, "mina" virou rótulo genérico para povos diversos — como nagôs, jejes e hauçás — que, além da força de trabalho, trouxeram repertório cultural e lideraram importantes ciclos de resistência e revoltas no Brasil colonial e imperial. Aqui, o ouro deixa de ser enfeite e passa a carregar peso, trabalho e permanência. Mina, de Costas Marcadas pelo Ouro foi uma idealização editorial para complementar toda a cultura por trás da athedirector, estúdio de criação, pesquisa & cultura, que carrega o ouro como principal elemento de sua marca. Conceituado em cima de Costa da Mina (África Ocidental), tem como objetivo traduzir em imagens toda a força cultural que essa simbologia pertence ao estúdio.',
+          ],
+        },
+        {
+          heading: 'DECISÕES E DIREÇÃO CRIATIVA',
+          paragraphs: [
+            'O nome "Abioye" é de origem Iorubá, um grupo étnico da África Ocidental, principalmente da Nigéria. Em Iorubá, "Abioye" significa "nascido na realeza" ou "nascido para a realeza". É um nome que denota nobreza e um forte senso de destino. A etimologia do nome deriva das palavras "Abi" (nascido em) e "Oye" (realeza). Nomes derivados ou associados podem incluir variações culturais ou nomes com significados semelhantes relacionados à realeza ou nobreza.',
+            'Devido à especificidade cultural e origem étnica do nome "Abioye", informações sobre pessoas famosas com esse nome podem ser limitadas ou menos amplamente documentadas em fontes de língua portuguesa. No entanto, em comunidades onde nomes Iorubá são comuns, "Abioye" pode ser encontrado entre indivíduos que se destacam em suas áreas locais, contribuindo para suas comunidades através de várias profissões e atividades. Realeza ou Nobreza são pessoas muito ricas antigamente, como o significado do meu nome tem berço dessa origem, decidi utilizar a “barra de ouro” como uma forma de representação subjetiva do nome abioyê (origem de athedirector).',
+            'Como executei o projeto sozinho, parti de fotografias reais e usei a inteligência artificial para ampliar os cenários e chegar ao clima certo, cuidando para não deixar a terra e a luz com cara de montagem. Também pensei na série fora da tela pequena: o ensaio termina testando essas mesmas imagens em projeção noturna, justamente para ver se o que funciona no detalhe continua de pé quando é visto de longe, em tela grande.',
+          ],
+        },
+      ] as readonly EditorialSection[],
+      credits: [
+        'Tipo: Projeto autoral · Direção de arte & narrativa visual',
+        'Ano: 2026',
+        'Para: Athedirector (construção de universo próprio)',
+        'Papel: Execução solo ponta a ponta: pesquisa, conceito, direção criativa, direção de arte, fotografia e pós-produção',
+        'Técnica: Produção híbrida — fotografia real integrada a inteligência artificial',
+      ] as readonly string[],
     },
     prata: {
       line1: ['CAP.', '01', '·', 'PRÉ'] as readonly string[],
@@ -180,16 +205,35 @@ export const SITE_TRANSLATIONS = {
       projectPrata: 'Silver Smiles - 2026',
     },
     mina: {
-      line1: ['Mina,', 'Marked', 'on'] as readonly string[],
-      line2: 'the Back by Gold',
-      paragraphs: [
-        [
-          'Mina, marked on the back by gold was an editorial conception created to complement the entire culture behind athedirector, creative, research & culture studio, which carries gold as the core element of its brand. conceptualized upon the mina coast (west africa), its goal is to translate into images the full cultural power that this symbolism holds for the studio—where african peoples were enslaved and exploited in the 9th and 10th centuries.',
-        ],
-        [
-          'The term "mina" was widely used as a generic designation to identify the ethnicity of enslaved africans or their descendants in the americas who came from that region. the diverse african ethnic groups (nagô, jeje, hausa), trafficked from the mina coast to bahia, led the largest cycle of slave revolts in colonial brazil. cape palmas, the initial landmark of the region, was used as the legal boundary for capture following the 19th-century treaties restricting the slave trade [see gradual abolition of the slave trade]. with the abolition of human trafficking',
-        ],
+      headlineRows: [
+        ['Mina,', 'Marked', 'on'],
+        ['the Back', 'by'],
       ] as readonly (readonly string[])[],
+      headlineLast: 'Gold',
+      sections: [
+        {
+          heading: 'STARTING POINT',
+          tight: true,
+          paragraphs: [
+            'The concept originates from the Mina Coast in West Africa — a region marked by gold extraction and, between the 15th and 19th centuries, by one of the primary routes of the transatlantic trade of enslaved peoples toward Brazil, especially Bahia. In the Americas, "mina" became a generic label for diverse peoples — including Nagô, Jeje, and Hausa — who, beyond their labor, brought rich cultural heritage and led major cycles of resistance and revolts in colonial and imperial Brazil. Here, gold ceases to be ornament and begins to carry weight, labor, and permanence. Mina, Marked on the Back by Gold was an editorial conception created to complement the entire culture behind athedirector, creative, research & culture studio, which carries gold as the core element of its brand. Conceptualized upon the Mina Coast (West Africa), it aims to translate into images the full cultural power that this symbolism holds for the studio.',
+          ],
+        },
+        {
+          heading: 'DECISIONS & CREATIVE DIRECTION',
+          paragraphs: [
+            'The name "Abioye" is of Yoruba origin, an ethnic group from West Africa, primarily Nigeria. In Yoruba, "Abioye" means "born into royalty" or "born for royalty." It is a name that denotes nobility and a strong sense of destiny. Its etymology derives from the words "Abi" (born into) and "Oye" (royalty). Related or derived names may include cultural variations or names with similar meanings tied to royalty or nobility.',
+            'Due to the cultural specificity and ethnic origin of the name "Abioye", records of famous figures bearing this name may be limited or less widely documented in Portuguese-language sources. However, in communities where Yoruba names are common, "Abioye" can be found among individuals who stand out locally, contributing to their communities across diverse professions and fields. Royalty and nobility historically represented great wealth; because the meaning of my name is rooted in that heritage, I chose the "gold bar" as a subjective visual representation of the name abioyê (the origin of athedirector).',
+            'Because I executed the project solo, I started from real photographs and used artificial intelligence to expand the sets and reach the right atmosphere, taking care never to let the earth or light look artificial. I also conceived the series beyond the small screen: the editorial concludes by testing those very same images in nighttime outdoor projections, precisely to see whether what works in fine detail still stands strong when viewed from afar on a large scale.',
+          ],
+        },
+      ] as readonly EditorialSection[],
+      credits: [
+        'Type: Authorial project · Art direction & visual storytelling',
+        'Year: 2026',
+        'For: Athedirector (brand universe building)',
+        'Role: End-to-end solo execution: research, concept, creative direction, art direction, photography, and post-production',
+        'Technique: Hybrid production — real photography integrated with artificial intelligence',
+      ] as readonly string[],
     },
     prata: {
       line1: ['CH.', '01', '·', 'PRE'] as readonly string[],
