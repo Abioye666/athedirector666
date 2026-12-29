@@ -643,11 +643,6 @@ html[data-lang='en'] .mina-container--compact .mina-headline--uppercase {
   line-height: 1.148;
 }
 
-.mina-container--compact .mina-section__body--tight .mina-section__paragraph {
-  font-size: clamp(0.875rem, 0.85rem + 0.08vw, 0.9375rem);
-  line-height: 1.38;
-}
-
 .mina-container--compact .mina-section__paragraph {
   font-size: clamp(0.9375rem, 0.88rem + 0.28vw, 1.125rem);
 }
@@ -1052,8 +1047,7 @@ body.is-lightbox-open {
   }
 
   .mina-container--compact .mina-section__body--tight .mina-section__paragraph {
-    font-size: 0.875rem;
-    line-height: 1.2;
+    line-height: 1.22;
     letter-spacing: -0.04em;
   }
 
